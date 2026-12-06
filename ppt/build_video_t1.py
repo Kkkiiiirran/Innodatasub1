@@ -27,7 +27,7 @@ from build_deck import (AMBER, BLUE, BODY, GREEN, HEAD, MONO, NUM, ORANGE, RED, 
 TH = B.LIGHT
 TERM = "050B14"
 OUT = B.ROOT / "ppt" / "video"
-CH = ["Hook", "Problem", "Idea", "Repair", "Proof", "Cost", "Close"]
+CH = ["Hook", "Problem", "Idea", "Repair", "Proof", "Gaps", "Close"]
 AREAS = {"click-port-range-type": ("PortRange", "Parameter types"),
          "click-option-max-count": ("Option.max_count", "Option rules"),
          "click-group-fallback-command": ("Group.fallback_command", "Command groups"),
@@ -350,12 +350,12 @@ def build(args):
     with d.beat(1, f"To be honest about the gaps: {W(flagged)} tasks have open blind reader notes."):
         d.title("What is not done yet", "We would rather you hear these gaps from us.")
     rows = [(1, f"{flagged} of {n} tasks have open blind-reader notes", "The request can be clearer.", "Add the missing lines, then re-run no-op and oracle."),
-            (2, f"{len(surv)} planted bugs slip past the tests", "; ".join(f"{m['file_path'].split('/')[-1]}" for _, m in surv) or "none",
+            (2, f"{len(surv)} planted bugs slip past the tests", "; ".join(dict.fromkeys(m['file_path'].split('/')[-1] for _, m in surv)) or "none",
              "Add one test for each missed bug."),
-            (3, "Difficulty and diversity not yet reported", "The jury and diversity stages are built, but not yet run on these five.", "Run them on the final five and publish the numbers."),
+            (3, "Difficulty measured on one of five", "The other four were not measured: juror rate limits and invalid JSON.", "Measure them with a juror that returns valid JSON inside the rate limit."),
             (4, "One repository so far", "The five slots are still written for Click.", "Read the slots from data, and try a second repository.")]
     lsay = {2: f"{W(len(surv)).capitalize()} planted bugs slip past the tests.",
-            3: "The difficulty jury and diversity stages are built, but not yet run on these five, so we report no numbers for them.",
+            3: "Difficulty is measured on one of the five tasks so far. The weak juror solved it two times out of three, so it is easy for a weak model. The other four are not measured, so we report no numbers for them. Diversity is measured, with a maximum similarity of five percent.",
             4: "And we used one repository. Each gap has a planned fix."}
     for b, head, sub_, nxt in rows:
         with d.beat(b, lsay.get(b)):

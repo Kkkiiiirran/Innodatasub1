@@ -1009,12 +1009,12 @@ def build(args):
                    title="What is not done yet, and what we do next.",
                    sub="We would rather you hear these gaps from us.",
                    notes="Four gaps, stated plainly. Three tasks still have open notes from the blind-reader check. Two planted bugs slip past the tests. "
-                         "The difficulty jury and diversity stages are built but not yet run on the final five, so we report no numbers for them. "
+                         "Difficulty is measured on one of the five tasks so far (2 of 3 solved); the other four are not measured, because the juror model hit rate limits or returned invalid JSON. Diversity is measured (max similarity 0.05). "
                          "And so far it is one repository. The plan on the right fixes them in order.")
     dk.text(s, 0.6, 2.35, 5.8, 0.3, "KNOWN GAPS", size=10, color=RED, font=HEAD)
     gaps = [(f"{len(d['audit_flagged'])} of {n}", f"tasks have open blind-reader notes ({flagged}), so the request can be clearer."),
             (f"{len(d['survivors'])}", "planted bugs slip past the tests, so two tests need strengthening."),
-            ("0", "difficulty and diversity numbers reported yet; the jury and diversity stages are built but not yet run on these five."),
+            ("1 of 5", "tasks have a measured difficulty number so far; the other four were not measured (juror rate limits and invalid JSON)."),
             ("1", "repository so far (Click); the five slots are still written for Click.")]
     y = 2.7
     for b, t_ in gaps:
@@ -1025,7 +1025,7 @@ def build(args):
     dk.text(s, 6.9, 2.35, 5.8, 0.3, "NEXT, IN ORDER", size=10, color=GREEN, font=HEAD)
     nxt = [("1", "Close the request notes", "Add the missing lines the blind reader asked for, then re-run nop and oracle."),
            ("2", "Catch the two missed bugs", "Add a test for each; aim for every planted bug caught."),
-           ("3", "Report difficulty and diversity", "Run the jury and diversity on the final five and publish the solve rate and Jaccard overlap."),
+           ("3", "Measure difficulty on the other four", "Use a juror that returns valid JSON inside the rate limit, then publish the solve rates."),
            ("4", "Add a second repository", "Make the slot planner read its slots from data, and try zod or jsoncpp.")]
     y = 2.7
     for b, h_, t_ in nxt:

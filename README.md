@@ -44,7 +44,34 @@ git clone https://github.com/pallets/click.git repos/click
 git -C repos/click checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
 ```
 
-Configure `.env` (see `.env.example`): free-tier keys (`Groq_LLM_API_KEY`, `google_LLM_API_KEY`, `open_router_LLM_API_KEY`) are auto-discovered and split into `generator` (`groq/openai/gpt-oss-120b`) and `juror` (`groq/qwen/qwen3.8-27b`) roles. Keys stay strictly on the host.
+Configure `.env` (see `.env.example`). Groq keys are auto-discovered from any of `GROQ_API_KEY`, `Groq_LLM_API_KEY`, `Groq1_LLM_API_KEY`, `Grok2_LLM_API_KEY`, `Groq3_LLM_API_KEY`, `Groq4_LLM_API_KEY` (duplicate values are kept once). Each key gets its own endpoint and quota state, so the factory rotates to the next key when one hits its daily or per-minute limit. `OPENROUTER_API_KEY` is also used. The Gemini key is discovered but currently returns 403 (no free tier on its project), so the factory skips it.
+
+Model roles: `generator` = `groq/openai/gpt-oss-120b` (fallback `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`). `juror` = `groq/openai/gpt-oss-20b` for the measured run (set with `FACTORY_JURY_MODEL`). The default juror `groq/qwen/qwen3.8-27b` was rejected on output-token limits (1,000 OTPM) for our requests. Keys stay strictly on the host.
+
+## Measured Results (this submission)
+
+Source: `runs/click_8_5_1/evidence/summary.json` (regenerated), `pipeline_run.json`, `diversity.md`, `report.html`.
+
+| Metric | Measured | Notes |
+|---|---|---|
+| Harbor validated (nop=0.0, oracle=1.0, lint OK) | 5 of 5 | Packages unchanged by the jury step (verified byte-identical) |
+| Mutation kill rate (average) | 0.93 | Per task: 1.00, 0.83, 0.83, 1.00, 1.00 |
+| Orthogonality matrix (5x5) | Clean | Diagonal 1.0, off-diagonal 0.0 |
+| Diversity, max / mean pairwise similarity | 0.051 / 0.026 | Near-duplicate threshold 0.5 |
+| Difficulty (juror solve rate) | 1 of 5 measured | `click-port-range-type`: 2 of 3 solved (rewards 1.0, 0.97, 1.0). The other 4 are not measured; see limitations |
+| Fairness gate | 0 of 5 passed | These tasks were generated before the fairness gate was wired in |
+| Regression slice | 2,434 tests (full suite) | Per-task coverage slicing not applied to these five |
+| First-pass yield | 0.0 | Tasks needed repair rounds |
+| Base health (full suite green) | Not passed | Recorded as false in `summary.json`; not re-verified |
+| Cost | 64 API calls; 31,272 prompt + 10,880 completion tokens | Free tier: $0.00 actual; about $0.006 commercial-equivalent |
+
+Limitations (stated plainly):
+- Four of five tasks have no valid difficulty number. The qwen juror was rejected by Groq's 1,000 output-tokens-per-minute limit, and the `gpt-oss-20b` juror returned invalid JSON on many attempts. Those zero results were removed rather than reported.
+- Because only one task is measured, no mean jury solve rate is reported.
+- The five tasks predate the fairness gate, so their fairness flags are false.
+- The regression suite is the full 2,434 tests, not the per-task slice the design calls for.
+
+## Quickstart
 
 ### Run the Factory
 

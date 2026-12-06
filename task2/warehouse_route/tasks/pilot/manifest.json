@@ -1,0 +1,36 @@
+{
+  "family": "warehouse_route",
+  "seed": 3026,
+  "requested_base_count": 10,
+  "accepted_base_groups": 10,
+  "accepted_tasks": 25,
+  "tiers": [
+    1,
+    2,
+    3
+  ],
+  "include_twins": true,
+  "include_nuisance": true,
+  "variant_counts": {
+    "base": 10,
+    "twin": 10,
+    "nuisance_theme": 3,
+    "nuisance_jpeg": 2
+  },
+  "skill_counts": {
+    "shortest_legal_steps": 5,
+    "rotated_compass_exit": 5,
+    "scale_distance_m": 5,
+    "multi_stop_feasibility": 5,
+    "barrier_impact": 5
+  },
+  "tier_counts": {
+    "1": 10,
+    "2": 7,
+    "3": 8
+  },
+  "rejection_funnel": {
+    "accepted_groups": 10
+  },
+  "tasks_jsonl_sha256": "5bc5dc0a46ad37ecccaed53d8361ef24ba5215d333d39ad6f3cc3b16a848c2df"
+}

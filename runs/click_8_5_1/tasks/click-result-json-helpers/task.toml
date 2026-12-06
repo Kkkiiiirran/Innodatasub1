@@ -1,0 +1,24 @@
+schema_version = "1.4"
+artifacts = ["/app/src"]
+
+[metadata]
+slug = "click-result-json-helpers"
+title = "Add JSON parsing and assertion helpers to click.testing.Result"
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+archetype = "CliRunner Invocation and Result Inspection"
+slot_id = "slot_5_testing_runner"
+generator = "click-task-factory"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 900.0
+user = "1000:1000"
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0

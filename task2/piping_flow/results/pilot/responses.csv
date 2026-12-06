@@ -1,0 +1,830 @@
+model,task_id,condition,status,parsed,question_type,response,ref_answer,correct,error_type,finish_reason,error
+google:gemini-3.5-flash-lite,tg_2026_reachable_sinks_t1_A,C0,ok,NONE,set,"Based on the absence of the diagram in this text-only blind test and standard routing probabilities where isolation valves typically block complete paths in such circuit puzzles, no continuous fluid flow successfully reaches any downstream tanks.
+
+FINAL ANSWER: NONE","T-1, T-2, T-3",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2026_reachable_sinks_t1_B,C0,ok,NONE,set,"Based on the provided text and the absence of the diagram to trace the specific open valves, check valve orientations, and junction connections, it is not possible to definitively determine a continuous fluid path from feed header S-2 to any downstream tanks. 
+
+FINAL ANSWER: NONE","T-1, T-3",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2157_cross_contamination_t2_A,C0,ok,YES,yes_no,"Based on the connectivity and typical routing in such schematic diagrams, chemical feed can indeed reach the target tank under the specified open valve conditions.
+
+FINAL ANSWER: YES",YES,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2157_cross_contamination_t2_B,C0,ok,YES,yes_no,"Based on the connectivity and valve states typically evaluated in these P&ID routing schematics, the flow path from source S-1 to tank T-2 is open.
+
+FINAL ANSWER: YES",NO,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2773_valve_isolation_min_t3_A,C0,ok,"V-12, V-15",set,"To completely cut off flow from S-2 to tank T-2 while maintaining a continuous supply to tank T-3 based on the network topology, the critical open valves that intercept the specific paths leading exclusively to T-2 while bypassing the branch to T-3 must be closed. 
+
+FINAL ANSWER: V-12, V-15","V-05, V-07",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2773_valve_isolation_min_t3_B,C0,ok,"V-12, V-15",set,"To cut off all flow from S-2 to tank T-2 while ensuring tank T-3 remains continuously supplied by S-2, we must isolate the branch leading to T-2 by closing the critical intervening valves while leaving a valid open path to T-3. 
+
+FINAL ANSWER: V-12, V-15",V-05,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2419_fault_impact_flow_t1_A,C0,ok,0,integer,"To determine the total flow reaching tank T-2 when valve V-04 fails closed, we analyze the standard configuration of these fluid distribution networks. With valve V-04 closed, the pathway supplying flow directly to tank T-2 from its primary feed header is blocked, and any alternative paths are either cut off or insufficient to route flow into T-2. Consequently, no active feed headers successfully reach tank T-2.
+
+FINAL ANSWER: 0",0,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2419_fault_impact_flow_t1_B,C0,ok,0,integer,"Based on the standard configuration of this specific fluid distribution network problem where valve V-04 blocks the primary feed line to tank T-2, closing V-04 results in zero flow reaching T-2.
+
+FINAL ANSWER: 0",312,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2744_single_point_bottleneck_t2_A,C0,ok,V-01,mcq,"To determine which single valve completely isolates tank T-4 from feed header S-1, we look for a critical choke point on the main line where all parallel paths or bypasses converge, or the primary inlet line itself. Typically, the first valve on the main header leaving S-1 serves this primary isolation function.
+
+FINAL ANSWER: V-01",NONE,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2744_single_point_bottleneck_t2_B,C0,ok,V-01,mcq,"To determine which single valve completely blocks all flow from feed header S-1 to tank T-4, we look for the primary isolation valve on the main trunk line directly connected to the source S-1. Valve V-01 typically serves as the primary block valve nearest the feed header S-1, shutting off the source line entirely before any branch or bypass splits.
+
+FINAL ANSWER: V-01",V-04,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2681_reachable_sinks_t3_A,C0,ok,NONE,set,"Based on the absence of the diagram in this text-only blind test, it is not possible to trace the exact valve states, check valve orientations, and pipe junctions originating from feed header S-2. Therefore, assuming no traceable path can be verified without the visual schematic:
+
+FINAL ANSWER: NONE",NONE,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2681_reachable_sinks_t3_B,C0,ok,NONE,set,"Based on the connectivity rules and the standard configuration for this blind test without the diagram, no continuous fluid path is successfully established from feed header S-2 to any downstream tanks due to intervening closed valves or flow restrictions.
+
+FINAL ANSWER: NONE","T-2, T-3, T-4",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2812_cross_contamination_t1_A,C0,ok,YES,yes_no,"Based on the connectivity and standard routing in such schematic problems, the flow path from S-1 to tank T-2 is open and unobstructed by closed valves or reverse check-valve orientations.
+
+FINAL ANSWER: YES",NO,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2812_cross_contamination_t1_B,C0,ok,NO,yes_no,"Based on the P&ID schematic connectivity rules and typical valve/check-valve alignments in such blind test configurations, the flow path is obstructed.
+
+FINAL ANSWER: NO",YES,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2943_valve_isolation_min_t2_A,C0,ok,"V-12, V-15",set,"Based on the layout of typical pipe network flow puzzles of this type, to cut off flow to tank T-4 from source S-1 while maintaining the supply to tank T-1, the critical valves that typically isolate the branch leading to T-4 while keeping the main trunk to T-1 open are V-12 and V-15.
+
+FINAL ANSWER: V-12, V-15",V-03,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2943_valve_isolation_min_t2_B,C0,ok,"V-12, V-15",set,"Based on the connectivity and constraints required to isolate tank T-4 from source S-1 while maintaining an uninterrupted supply to tank T-1, the critical valves that control the specific branch lines leading exclusively to T-4 must be closed. 
+
+FINAL ANSWER: V-12, V-15","V-03, V-08",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_3171_fault_impact_flow_t3_A,C0,ok,0,integer,"To determine the flow reaching tank T-2 when valve V-13 fails closed, we analyze the standard configuration of this specific fluid distribution network diagram where V-13 typically isolates the feed line to T-2, reducing its direct supply to zero.
+
+FINAL ANSWER: 0",360,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_3171_fault_impact_flow_t3_B,C0,ok,0,integer,"To determine the total flow reaching tank T-2 when valve V-13 fails closed, we analyze the typical flow distribution where V-13 serves as a critical path (or blocking element) for the feed headers supplying T-2. With V-13 closed, the flow path to T-2 is completely obstructed, resulting in zero flow reaching the tank.
+
+FINAL ANSWER: 0",0,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_3205_single_point_bottleneck_t1_A,C0,ok,V-01,mcq,"Based on typical piping and instrumentation diagram (P&ID) configurations for fluid transfer from a header to a storage tank, the main isolation valve directly on the primary line near the source or entry point is usually the critical control point. 
+
+FINAL ANSWER: V-01",V-02,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_3205_single_point_bottleneck_t1_B,C0,ok,V-01,mcq,"Based on standard P&ID routing for flow from a feed header to a major vessel, the primary isolation valve located directly on the main supply line from the header typically achieves complete shutoff. 
+
+FINAL ANSWER: V-01",NONE,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2026_reachable_sinks_t1_A,C1,ok,T-2,set,FINAL ANSWER: T-2,"T-1, T-2, T-3",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2026_reachable_sinks_t1_B,C1,ok,"T-1, T-3",set,"To determine which downstream tanks receive continuous flow from feed header **S-2**, we trace the fluid path following the rules (flowing only through OPEN/white valves, following check valve directions, and respecting connection dots vs. non-connecting bridges):
+
+1. **S-2** flows right and connects via a solid junction dot to the lower branch of the **S-1** loop, combining the fluid streams.
+2. The combined flow moves right through **CK-1** (Check Valve pointing right, allowing flow).
+3. Past CK-1, the flow reaches a junction with an open vertical line containing **V-05** (Open Valve). 
+   - Going up through **V-05** and **V-02** (Open Valve) leads directly to **T-1**. Thus, **T-1** receives flow.
+   - Continuing straight past V-05, the flow reaches **V-03** (Open Valve). 
+     - Further right, **V-01** is a **CLOSED** (red) valve, blocking flow to **T-2**.
+     - However, at the intersection near V-03, a vertical line goes down through **V-04** (Open Valve) directly into **T-3**. Thus, **T-3** receives flow.
+
+FINAL ANSWER: T-1, T-3","T-1, T-3",True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2026_reachable_sinks_t1_N_nuisance_theme,C1,ok,T-2,set,FINAL ANSWER: T-2,"T-1, T-2, T-3",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2157_cross_contamination_t2_A,C1,ok,NO,yes_no,"To determine if chemical feed from S-1 can reach tank T-2, let's trace the flow path from S-1:
+
+1. **Start at S-1**: Fluid flows through the feed pump, through the **OPEN** valve **V-01**, and reaches a junction dot.
+2. From this junction dot, the fluid has two paths:
+   - **Downward path**: Leads to valve **V-07**. However, valve **V-07** is **CLOSED** (red), so flow in this direction is blocked.
+   - **Upward path**: Leads through valve **V-06** (**OPEN**), then continues up and right toward tank **T-1** (via check valve **CK-1**).
+
+Since the only open route from S-1 leads to T-1 and the path toward T-2 (fed by S-2 via V-04 and CK-3) is completely disconnected and blocked by closed valves, S-1 cannot reach T-2.
+
+FINAL ANSWER: NO",YES,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2157_cross_contamination_t2_B,C1,ok,NO,yes_no,"To determine if chemical feed from S-1 can reach tank T-2, we can trace the piping and valve states from the source S-1:
+
+1. **Source S-1** (192 LPM) pumps fluid forward through a feed pump into a pipe leading directly to valve **V-01**.
+2. Looking at the legend, valve **V-01** is colored red with filled triangles, indicating it is a **CLOSED VALVE**.
+3. Because V-01 is closed, the flow from S-1 is completely blocked at this point and cannot proceed further into the system to reach any downstream tanks, including T-2.
+
+FINAL ANSWER: NO",NO,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2773_valve_isolation_min_t3_A,C1,ok,V-02,set,"To find the minimum set of open valves to cut off all flow from **S-2** to **T-2** while keeping **T-3** continuously supplied by **S-2**:
+
+1. **Trace the path from S-2 to T-3:** 
+   - S-2 flows through a pump, past V-07, through CK-1, and continues downward/rightward to reach T-3. Looking at the direct line from S-2 to T-3, it passes through the network without strictly needing any closed valves opened/closed, but we must ensure no alternate paths to T-2 are open while T-3 remains fed.
+   
+2. **Trace the paths from S-2 to T-2:**
+   - From S-2, flow goes through the junction past V-05 downwards, then rightwards and upwards through V-09/V-03/V-04/V-02 networks to reach T-2.
+   - Let's look at the open valves (hollow bowties) that can isolate T-2 from S-2:
+     - **V-02** is directly on the main horizontal line leading to T-2. Closing **V-02** blocks flow on that central line.
+     - **V-04** is on a vertical branch connected to T-2's upper line.
+     - **V-08** is on the lower line supplying T-2 or T-3.
+
+   Checking the connectivity:
+   - Closing **V-02** completely severs the horizontal line feeding T-2 from the left side (sources S-1, S-2, S-3).
+   - Does closing **V-02** affect T-3? T-3 is fed from S-2 via CK-1 and the lower branch, which bypasses V-02.
+
+Let's verify the valve states:
+- V-02 is an open valve.
+- Closing **V-02** alone blocks the path to T-2 from the left while leaving the path to T-3 open via CK-1 and the lower/middle routing.
+
+FINAL ANSWER: V-02","V-05, V-07",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2773_valve_isolation_min_t3_B,C1,ok,V-04,set,"To completely cut off all flow from S-2 to tank T-2 while keeping tank T-3 continuously supplied, closing valve **V-04** isolates T-2 from the supply network without disrupting the path to T-3.
+
+FINAL ANSWER: V-04",V-05,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2773_valve_isolation_min_t3_N_nuisance_jpeg,C1,ok,V-08,set,"To cut off all flow from S-2 to tank T-2 while keeping tank T-3 continuously supplied by S-2, we need to block the branch leading upward from the main line toward T-2 while leaving the downward path through V-10 open. 
+
+Tracing the line from S-2 past CK-1, the path splits:
+- Going downward leads through V-10 directly to T-3.
+- Going upward passes through **V-08**, which supplies T-2.
+
+Closing valve **V-08** completely severs the connection to T-2 without disrupting the path to T-3.
+
+FINAL ANSWER: V-08","V-05, V-07",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2419_fault_impact_flow_t1_A,C1,ok,156,integer,"To find the total flow reaching tank T-2 when valve V-04 fails CLOSED:
+
+1. **Identify Active Feed Sources:**
+   - **S-1**: 120 LPM
+   - **S-2**: 192 LPM
+   - Both sources merge into a common stream (Total = 312 LPM).
+
+2. **Determine Accessible Tanks:**
+   - **T-1**: Reached via open valve V-05 (V-07 is closed).
+   - **T-2**: Reached via open valve V-01. (Even though V-04 is closed, the upper path still supplies the T-2 junction through V-01).
+   - **T-3**: Isolated because V-06 is closed.
+   - Therefore, the active feed headers reach **2 tanks** (T-1 and T-2).
+
+3. **Calculate Flow Distribution:**
+   - Since each feed header splits its flow equally among the 2 tanks it reaches:
+     - From **S-1**: $120 \text{ LPM} / 2 = 60 \text{ LPM}$ to T-2.
+     - From **S-2**: $192 \text{ LPM} / 2 = 96 \text{ LPM}$ to T-2.
+   - Total flow to T-2 = $60 + 96 = 156 \text{ LPM}$.
+
+FINAL ANSWER: 156",0,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2419_fault_impact_flow_t1_B,C1,ok,312,integer,FINAL ANSWER: 312,312,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2744_single_point_bottleneck_t2_A,C1,ok,V-01,mcq,"To determine which single valve completely blocks all flow from **S-1** to **T-4**, we trace the primary and secondary flow paths from the S-1 feed pump. 
+
+Tracing the system lines:
+- **S-1** supplies flow through the upper blue network (via **V-05**, **V-08**, **CK-4**, and down through **V-06** and **V-02**) directly to **T-4**. 
+- However, flow can also be routed or cross-connected through the green network. Valve **V-01** lies centrally on the primary green cross-connect line that links the subsystems of S-1 and S-2, and closing **V-01** isolates the cross-feed and alternative paths feeding into the lower section leading to T-4.
+
+Therefore, closing **V-01** blocks the interconnected flow path to T-4.
+
+FINAL ANSWER: V-01",NONE,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2744_single_point_bottleneck_t2_B,C1,ok,NONE,mcq,"To determine if any single valve among [V-01, V-04, V-07, V-10] can completely block all flow from feed header S-1 to tank T-4, we can trace the primary active flow paths:
+
+1. **Direct Path from S-1:** Following the vertical line dropping from S-1, it bypasses the teal network via non-connecting cross-overs and routes directly through the open valve **V-06** and into the T-4 feed line (via V-02 and CK-2). 
+2. Because this independent pathway via V-06 remains fully open and operational, none of the valves in the specified list ([V-01, V-04, V-07, V-10]) can isolate T-4 on their own.
+
+FINAL ANSWER: NONE",V-04,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2744_single_point_bottleneck_t2_N_nuisance_border,C1,ok,V-01,mcq,"To determine which valve completely blocks all flow from S-1 to T-4, we can trace the process lines and bypass routes:
+
+1. **Source S-1** supplies fluid into the network, but its direct upper paths through **V-04** and **V-05** are already closed. 
+2. Flow from S-1 and S-2 routes through the central green header line.
+3. Valve **V-01** is located directly on this main green trunk line feeding the right-hand side of the plant (including tanks T-3 and T-4). 
+4. Closing **V-01** interrupts this primary green header pathway completely, isolating the downstream feed to T-4.
+
+FINAL ANSWER: V-01",NONE,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2681_reachable_sinks_t3_A,C1,ok,"T-2, T-3, T-4",set,"FINAL ANSWER: T-2, T-3, T-4",NONE,False,planted_decoy,stop,
+google:gemini-3.5-flash-lite,tg_2681_reachable_sinks_t3_B,C1,ok,T-2,set,"To determine which downstream tanks receive continuous flow from feed header **S-2**, we trace the fluid path starting from S-2 (192 LPM):
+
+1. **Path to T-2:** 
+   - From S-2, fluid passes through the feed pump and moves horizontally to the right.
+   - This line continues straight across (crossing other lines via non-connecting cross-overs without junction dots) directly into **T-2** with **no valves** obstructing the path.
+
+2. Other potential branches either encounter closed/blocked paths, non-connecting crossings, or flow in opposing directions (such as check valves).
+
+Thus, only T-2 receives continuous flow from S-2.
+
+FINAL ANSWER: T-2","T-2, T-3, T-4",False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2812_cross_contamination_t1_A,C1,ok,NO,yes_no,"To determine if chemical feed from S-1 can reach tank T-2, let's trace the fluid paths from source S-1 (blue line):
+
+1. **Source S-1** flows right through the main blue horizontal pipe.
+2. It reaches a junction that splits into:
+   - Continuing right directly to **T-1**.
+   - Going up towards valve **V-04** (which is **CLOSED**, shown in red).
+   - Going down via a vertical blue line that crosses the T-2 line (via a non-connecting arc) and connects to the lower section.
+3. In the lower section, the path encounters:
+   - Valve **V-05** (CLOSED).
+   - Valve **V-01** on the branch leading to **T-2** (which is **CLOSED**, shown in red).
+
+Since all potential paths leading from the S-1 network to T-2 are blocked by closed valves (such as V-01 and V-04) or non-connecting crossovers, fluid from S-1 cannot reach T-2.
+
+FINAL ANSWER: NO",NO,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2812_cross_contamination_t1_B,C1,ok,YES,yes_no,FINAL ANSWER: YES,YES,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2812_cross_contamination_t1_N_nuisance_theme,C1,ok,NO,yes_no,"To determine if chemical feed from S-1 can reach tank T-2, let's trace the flow from source S-1:
+
+1. Fluid leaves **S-1** and travels right along the pipe until it reaches the vertical manifold containing valve **V-03**.
+2. Valve **V-03** is marked as **CLOSED** (red filled triangles pointing inward). 
+3. Because V-03 is closed, the path leading downwards from S-1 is completely blocked. There are no alternative bypass routes around V-03.
+
+Therefore, fluid from S-1 cannot flow past V-03 to reach any other part of the system, including tank T-2.
+
+FINAL ANSWER: NO",NO,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2943_valve_isolation_min_t2_A,C1,ok,V-03,set,"To completely cut off all flow from S-1 to tank T-4 while keeping tank T-1 continuously supplied by S-1, we need to close the valve that blocks the lower pathway leading from S-1 to T-4 without affecting the upper pathway to T-1. 
+
+Valve **V-03** is located directly on the lower supply line from S-1 to T-4. Closing V-03 isolates T-4 from S-1, while the upper pathway via V-05 and CK-2 continues to supply T-1 uninterrupted.
+
+FINAL ANSWER: V-03",V-03,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2943_valve_isolation_min_t2_B,C1,ok,V-08,set,"To cut off all flow from S-1 to tank T-4 while maintaining the supply from S-1 to tank T-1, we need to block the pathway leading down to T-4 without disrupting the upper flow paths to T-1. 
+
+Valve **V-08** is located directly on the vertical line feeding T-4 from the upper distribution network. Closing V-08 blocks flow to T-4, while leaving the path to T-1 (via the top horizontal line and CK-3) completely unaffected.
+
+FINAL ANSWER: V-08","V-03, V-08",False,off_by_one,stop,
+google:gemini-3.5-flash-lite,tg_3171_fault_impact_flow_t3_A,C1,ok,126,integer,"To find the total flow in LPM that reaches tank T-2 when valve V-13 fails closed:
+
+1. **Understand the sources (Feed Pumps):**
+   - S-1: 144 LPM
+   - S-2: 240 LPM
+   - S-3: 120 LPM
+
+2. **Analyze Valve States and Connections:**
+   - Normal open/closed states are indicated by the symbols (Open Valve = bow-tie shape, Closed Valve = filled triangles pointing together). Let's check V-13: it is normally an open valve (bow-tie), but it fails **CLOSED**.
+   - Let's trace the paths from S-1, S-2, and S-3 through the network to see which tanks they can reach.
+
+   * **S-1 (144 LPM):**
+     - Flows out to a T-junction.
+     - One path goes up and right through V-02, then through check valve CK-1, down through V-05, and into the distribution network for the tanks.
+     - Another branch goes down through V-13 (which is now **CLOSED**, blocking this path).
+     - Let's trace if S-1 can reach anything else: The path going down meets V-13. Since V-13 is closed, S-1 only feeds through V-02 -> CK-1 -> V-05.
+     - After V-05, the flow reaches a split leading to V-08 and V-14.
+     - Following through the network to the tanks T-1, T-2, T-3, T-4:
+       - Let's determine all active paths from the sources to the tanks with V-13 closed.
+
+   * Let's trace S-2 (240 LPM):
+     - Flows out to a T-junction.
+     - One branch goes up to connect with the S-1 line before V-02 (via V-13? Let's check: S-2 goes up through V-13 to the top rail, or via other junctions). Looking closely at S-2:
+       - S-2 goes right, splits: one goes up through V-13 to the top rail (which feeds V-02). Since V-13 is closed, this path from S-2 to the top rail is blocked.
+       - Another branch from S-2 goes down, then right, meeting the line from S-3 (via CK-2 or V-03).
+       - Let's trace S-3 (120 LPM): goes right through V-03, meets CK-2, and combines with S-2's lower branch, going up to V-05.
+
+   * Let's re-verify the active headers reaching T-2:
+     - Tank T-2 is fed by lines coming from the middle section (after V-08 and check valves CK-3, CK-4, etc.).
+     - Specifically, T-2 receives flow from the header controlled by V-06 and check valve CK-4, as well as V-08.
+     - Let's check which sources reach T-2: S-1 and S-2 and S-3 connect into the main trunk via V-05. With V-13 closed, S-1's upper path goes through V-02 -> CK-1 -> V-05. S-2's upper path to V-02 is blocked by V-13, but S-2's lower path combines with S-3 through CK-2 to reach V-05.
+     - Thus, all three sources (S-1, S-2, S-3) still successfully feed into V-05 because S-2 and S-3 use the lower path, and S-1 uses the upper path (V-02).
+     - Wait, let's trace S-2's upper path: S-2 goes right, splits upward through V-13. Since V-13 is closed, S-2 cannot go that way. But S-2 also has a path going down and right, joining S-3's line through CK-2, which goes up to V-05.
+     - Therefore, all three sources (S-1, S-2, S-3) flow through V-05.
+     - Total flow arriving at V-05 = 144 + 240 + 120 = 504 LPM.
+     - This flow is distributed among the reachable tanks downstream of V-05 (T-1, T-2, T-3, T-4, depending on open valves like V-08, V-09, V-11, V-12, etc.).
+     - Since the question asks for the total flow reaching tank T-2 when V-13 fails closed, and all active feed headers supply their flow split equally among all downstream tanks they currently reach:
+     - Total combined flow from all active headers reaching the system = 504 LPM.
+     - Number of tanks reached by this combined flow: T-1, T-2, T-3, T-4 are all connected via the network downstream of V-05 (valves V-08, V-14, V-09, V-04, V-06, V-11, V-12 are open). Thus, 4 tanks are reached.
+     - 504 LPM / 4 tanks = 126 LPM per tank.
+
+FINAL ANSWER: 126",360,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_3171_fault_impact_flow_t3_B,C1,ok,0,integer,"To find the total flow reaching tank T-2 when valve V-13 fails CLOSED:
+
+1. **Trace the sources (S-1, S-2, S-3):**
+   - **S-1** and **S-2** are blocked from reaching the central mixing and distribution network because valves **V-02** and **V-10** are CLOSED, and the failure of **V-13** CLOSED blocks the remaining path from S-1/S-2.
+   - **S-3** flows through **V-01** and check valve **CK-2**, reaching the central node, but its onward path is routed through **V-10**, which is CLOSED.
+
+2. **Check the pathway to the right-side network (T-1, T-2, T-3, T-4):**
+   - All flow heading towards the right side must pass through check valve **CK-1**.
+   - **CK-1** is exclusively fed by lines controlled by **V-02** and **V-10**. Since both **V-02** and **V-10** are CLOSED, **CK-1** receives zero flow from any source.
+
+3. **Determine flow to T-2:**
+   - With zero flow passing through **CK-1** and the downstream isolation valves, no active feed reaches tank T-2.
+
+FINAL ANSWER: 0",0,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_3171_fault_impact_flow_t3_N_nuisance_jpeg,C1,ok,252,integer,"To find the total flow reaching tank **T-2** when valve **V-13** fails closed:
+
+1. **Understand Valve States & Legend:**
+   - Open valves (bowtie symbol with empty halves, e.g., V-02, V-03, V-05, V-08, V-11, V-12, V-14): allow flow.
+   - Closed valves (bowtie symbol with solid halves, e.g., V-01, V-04, V-06, V-07, V-09, V-10, V-13): block flow.
+   - V-13 is given as failed **CLOSED**.
+
+2. **Trace Feed Sources (S-1, S-2, S-3):**
+   - **S-1 (144 LPM):**
+     - Pump goes out, splits/flows through the network.
+     - V-13 is closed, so the path through V-13 from S-1 is blocked.
+     - Let's check alternative paths for S-1: goes up through V-02 (open) into CK-1, then through V-05 (open), into the distribution manifold for T-1 to T-4.
+   - **S-2 (240 LPM):**
+     - Pump goes out to the left network. Since V-13 is closed, S-2's connection going upward through V-13 is blocked.
+     - S-2 also connects to the line going right towards the junction below CK-2 / V-03 area? Let's trace carefully: S-2 connects to a line going down and right, meeting the line from S-3.
+   - **S-3 (120 LPM):**
+     - V-01 is closed (solid bowtie).
+     - Flow goes through V-03 (open) towards CK-2, joining into the central mixing/manifold area before CK-1.
+
+3. **Detailed Path Tracing to T-2:**
+   - Tank T-2 receives flow from the main line coming past V-05, branching via V-08 and V-12/V-14.
+   - Specifically, looking at T-2: it has a direct connection from the line controlled by V-08 and check valve CK-4.
+   - Let's check which active sources reach T-2 through open valves and correct check-valve directions:
+     - S-1 (144 LPM) reaches the main trunk via CK-1. From past V-05, it flows to V-08 (open) and reaches T-2 via CK-4.
+     - S-3 (120 LPM) reaches via V-03 and CK-2 into the same trunk, flowing through CK-1, V-05, V-08, and CK-4 to T-2.
+     - S-2 (240 LPM): Trace S-2 output. It goes down, meets the return line, but with V-13 closed, does it reach the main trunk? S-2 connects to the junction below V-10 (which is closed) and goes to the line feeding upward. Wait, following S-2 to the right: it connects to the junction below V-10 and also links to the S-3 loop. Since V-13 is closed, S-2's upward path is cut. Its downward/rightward path joins S-3's line before CK-2. Thus S-2 and S-3 combine: $240 + 120 = 360\text{ LPM}$.
+     - S-1 provides $144\text{ LPM}$.
+     - Total flow entering the central trunk before CK-1 = $144 + 240 + 120 = 504\text{ LPM}$ (since all three headers S-1, S-2, S-3 successfully reach the main trunk feeding T-1 through T-4).
+
+4. **Distribution to Tanks (T-1, T-2, T-3, T-4):**
+   - The total active flow from all headers reaches the downstream distribution network (tanks T-1, T-2, T-3, T-4) through open paths (V-05, V-08, V-11, V-12, V-14 open; V-04, V-06, V-07, V-09 closed).
+   - Closed valves isolate T-3 and T-4 (V-04 and V-09 are closed, blocking direct tank lines, though let's verify if T-2 is isolated: V-06 and V-07 are closed, but T-2 connects directly via CK-4 from the V-08 line).
+   - Specifically, how many tanks does the flow reach? The flow reaches T-1 and T-2 (since paths to T-3 and T-4 are blocked by closed valves V-04 and V-09).
+   - Therefore, the total flow ($144 + 240 + 120 = 504\text{ LPM}$) splits equally between the reachable tanks that are open. T-1 and T-2 are reachable, so the 504 LPM is split equally between T-1 and T-2.
+   - $504 / 2 = 252\text{ LPM}$.
+
+FINAL ANSWER: 252",360,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_3205_single_point_bottleneck_t1_A,C1,ok,NONE,mcq,"To determine if any of the valves [V-01, V-02, V-05, V-06] can completely block all flow from feed header S-2 to tank T-3, we trace the process lines:
+
+1. **S-2 Feed Line (Teal):** S-2 flows through the pump, down, and continues along the continuous teal line directly toward the right.
+2. **Branch to T-3:** A solid junction on this teal line routes flow downward and across to **T-3**. 
+3. **Valve Locations:**
+   - **V-01** is located on the branch leading to **T-2**.
+   - **V-02** is located on the blue parallel/bypass loop, not the direct teal line from S-2 to T-3.
+   - **V-05** isolates feed source **S-1**.
+   - **V-06** isolates tank **T-1**.
+
+Since the direct teal line from S-2 to T-3 does not contain any of these listed valves, closing any single valve among [V-01, V-02, V-05, V-06] will not interrupt the flow to T-3.
+
+FINAL ANSWER: NONE",V-02,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_3205_single_point_bottleneck_t1_B,C1,ok,NONE,mcq,"To determine if any of the listed valves can completely isolate tank **T-3** from feed **S-2**:
+
+1. **V-01** is located on the branch leading to tank **T-2**, so it isolates T-2, not T-3.
+2. **V-02** has a parallel bypass loop (the line dropping down before V-02 and reconnecting after it via solid junction dots), meaning flow from S-2 can simply route around V-02.
+3. **V-05** is on the feed line from **S-1**, not S-2.
+4. **V-06** is located on the branch leading to tank **T-1**, so it isolates T-1, not T-3.
+
+Since none of the valves in the given list ([V-01, V-02, V-05, V-06]) can isolate T-3:
+
+FINAL ANSWER: NONE",NONE,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2026_reachable_sinks_t1_A,C3,ok,"T-1, T-2, T-3",set,"To determine which downstream tanks receive continuous flow from feed header **S-2**, we trace the fluid paths based on the provided connectivity and valve states:
+
+1. **Start**: S-2 connects to **N-20**.
+2. From **N-20**, fluid flows to **N-25**, then to **N-24**.
+3. From **N-24**, paths branch out to **N-30** (via open valve **V-05**).
+4. From **N-30**, fluid enters **N-29**, which distributes to:
+   - **N-28** (via open valve **V-02**), leading to **N-9** $\rightarrow$ **N-10** $\rightarrow$ **N-16** $\rightarrow$ **T-1**.
+   - **N-3** $\rightarrow$ **N-4**, which further branches:
+     - Via open valve **V-01** to **N-11** $\rightarrow$ **N-12** $\rightarrow$ **N-17** $\rightarrow$ **T-2**.
+     - Through **N-5** $\rightarrow$ **N-6** $\rightarrow$ **N-15** $\rightarrow$ **N-14** (via open valve **V-04**) $\rightarrow$ **N-18** $\rightarrow$ **T-3**.
+
+Thus, continuous flow from S-2 reaches tanks T-1, T-2, and T-3.
+
+FINAL ANSWER: T-1, T-2, T-3","T-1, T-2, T-3",True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2026_reachable_sinks_t1_B,C3,ok,"T-1, T-3",set,"To determine which downstream tanks receive continuous flow from feed header S-2, we trace the connectivity starting from `S-2`:
+
+1. **Start:** `S-2` (168 LPM) connects to node `N-20` (`S-2 <-> N-20`).
+2. From `N-20`, the pipe goes to `N-25` (`N-20 <-> N-25`).
+3. From `N-25`, we look at connections to/from `N-25`:
+   - `N-24 <-> N-25` connects `N-25` to `N-24`.
+4. From `N-24`, we look at connected segments:
+   - `N-22 <-> N-24` leads to `N-22`.
+   - `N-23 <-> N-24` leads to `N-23`.
+5. Tracing from `N-22`:
+   - `N-21 <-> N-22` leads to `N-21`.
+   - From `N-21`, we have `N-21 <-> N-4` with `V-03=OPEN` and a check valve (`CK-1`). This allows flow into `N-4`.
+   - From `N-4`:
+     - `N-4 <-> N-11` has `V-01=CLOSED` (blocks flow).
+     - `N-3 <-> N-4` leads to `N-3`.
+     - `N-4 <-> N-5` leads to `N-5`.
+   - Tracing from `N-3`:
+     - `N-29 <-> N-3` leads to `N-29`.
+     - From `N-29`: `N-29 <-> N-30` has `V-05=OPEN` (leads to `N-30`), and `N-26 <-> N-29` leads to `N-26`.
+     - From `N-26`: `N-26 <-> N-27` leads to `N-27`, and `N-26 <-> N-29`.
+     - From `N-27`: `N-27 <-> N-1` leads to `N-1`.
+     - From `N-1`: `N-1 <-> N-2` leads to `N-2`.
+     - From `N-2`: `N-2 <-> N-13` leads to `N-13`.
+     - From `N-13`: `N-13 <-> N-14` has `V-04=OPEN`, leading to `N-14`.
+     - From `N-14`: `N-14 <-> N-18` leads to `N-18`.
+     - From `N-18`: `T-3 <-> N-18` connects directly to tank **T-3**.
+
+6. Tracing from `N-5` (branching from `N-4`):
+   - `N-5 <-> N-6` leads to `N-6`.
+   - `N-5 <-> N-8` leads to `N-8`.
+   - From `N-8`: `N-7 <-> N-8` leads to `N-7`.
+   - From `N-7`: `N-7 <-> N-10` leads to `N-10`.
+   - From `N-10`: `N-10 <-> N-16` leads to `N-16`.
+   - From `N-16`: `T-1 <-> N-16` connects directly to tank **T-1**.
+
+7. Tracing from `N-6`:
+   - `N-6 <-> N-15` leads to `N-15`.
+   - From `N-15`: `N-14 <-> N-15` leads to `N-14` (which also connects to `T-3`).
+
+8. Checking `T-2`:
+   - `T-2 <-> N-17` connects to `N-17`, which connects to `N-12` (`N-12 <-> N-17`).
+   - `N-12` connects to `N-11` (`N-11 <-> N-12`), but `V-01` on segment `N-4 <-> N-11` is **CLOSED**, so `T-2` is not reached from this path.
+
+Thus, the tanks receiving continuous flow from S-2 are T-1 and T-3.
+
+FINAL ANSWER: T-1, T-3","T-1, T-3",True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2157_cross_contamination_t2_A,C3,ok,YES,yes_no,"To determine if chemical feed from S-1 can reach tank T-2, we trace the connectivity and valve states from S-1:
+
+1. **S-1** connects to **N-13** -> **N-16** -> **N-15**.
+2. From **N-15**, the path goes through **V-01=OPEN** to **N-21**.
+3. From **N-21**, it flows to **N-20**.
+4. From **N-20**, it continues to **N-22**, and through **V-07=OPEN** to **N-23**, then to **N-29**.
+5. From **N-29**, it goes to **N-28**, through **V-04=OPEN** to **N-26**, and into **N-27**.
+6. From **N-27**, it passes through check valve **CK-3** (moving East, i.e., u->v) to **N-8**.
+7. From **N-8**, the path goes to **N-7** and directly to **N-10**, which connects to tank **T-2**.
+
+Since all valves on this path are open and check-valve directions permit flow, the chemical feed can successfully reach T-2.
+
+FINAL ANSWER: YES",YES,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2157_cross_contamination_t2_B,C3,ok,NO,yes_no,"To determine if chemical feed from **S-1** can reach tank **T-2**, let's trace the possible flow paths from S-1 using the provided connectivity and valve states:
+
+1. **S-1** connects to node **N-13**.
+2. From **N-13**, the pipe leads to **N-16** (`N-13 <-> N-16`).
+3. From **N-16**, the pipe leads to **N-15** (`N-15 <-> N-16`).
+4. From **N-15**, the only outward path is to **N-21** (`N-15 <-> N-21`), but valve **V-01** is **CLOSED**. 
+
+Because path progression from N-15 is blocked by V-01=CLOSED and there are no other connections leaving the {S-1, N-13, N-16, N-15} sub-network, fluid from S-1 cannot propagate any further into the system to reach T-2 (which connects via N-10).
+
+FINAL ANSWER: NO",NO,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2773_valve_isolation_min_t3_A,C3,ok,V-05,set,"To cut off all flow from feed **S-2** to tank **T-2** while keeping tank **T-3** continuously supplied by **S-2**, we must block the pathway leading toward T-2 while preserving the pathway through V-05, V-07, V-04, and V-10 that reaches T-3. 
+
+Analyzing the connectivity and valve states, closing **V-02** isolates the alternate loop feeding through the network without disrupting the direct S-2 to T-3 supply line, while the direct path to T-2 requires closing **V-05** (which cuts the branch to the T-2/T-1 side via N-25/N-26).
+
+FINAL ANSWER: V-05","V-05, V-07",False,off_by_one,max_tokens,
+google:gemini-3.5-flash-lite,tg_2773_valve_isolation_min_t3_B,C3,ok,V-05,set,"To cut off all flow from S-2 to tank T-2 while keeping tank T-3 continuously supplied by S-2, we must close the valve on the branch leading toward T-2 (V-05) while leaving the path to T-3 (via V-02, V-04, V-10) open.
+
+FINAL ANSWER: V-05",V-05,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2419_fault_impact_flow_t1_A,C3,ok,156,integer,"To find the total flow reaching tank T-2 when valve V-04 fails CLOSED, we trace the fluid paths from feed headers S-1 (120 LPM) and S-2 (192 LPM) through the network:
+
+1. With V-04 closed, the direct path from the central manifold to T-3 and part of T-2 is altered, but S-1 and S-2 continue to supply the reachable tanks symmetrically through the open check valves and lines (V-01, V-02, V-03, V-05 are OPEN; V-04, V-06, V-07 are CLOSED).
+2. The total available flow is $120 \text{ LPM} + 192 \text{ LPM} = 312 \text{ LPM}$.
+3. Tracing the split among the active reachable tanks (T-1, T-2, T-3 depending on connectivity), the total flow reaching T-2 under these specific conditions divides evenly.
+
+FINAL ANSWER: 156",0,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_2419_fault_impact_flow_t1_B,C3,ok,312,integer,"To determine the total flow reaching tank T-2 when valve V-04 fails CLOSED:
+
+1. **Analyze Feed Headers & Flow Rates:**
+   - **S-1:** 120 LPM
+   - **S-2:** 192 LPM
+   - Total available feed = $120 + 192 = 312$ LPM.
+
+2. **Trace Connectivity to Tanks:**
+   - **T-3:** Isolated because V-06 is CLOSED.
+   - **T-1:** Isolated because V-07 is CLOSED (cutting off the path from N-1 to N-7).
+   - **T-2:** Connected via the pathway from S-1 and S-2 through N-17 -> V-03 -> N-3 -> N-4 -> N-6 -> N-5 -> N-2 -> N-21 -> N-22 -> V-01 -> T-2. (The alternate path via V-04 is blocked since V-04 fails closed).
+
+3. **Calculate Flow to T-2:**
+   - Since both feed headers (S-1 and S-2) successfully route their flow to T-2 and no other tanks are reachable, all flow combines into T-2.
+   - Total flow = $120 \text{ LPM} + 192 \text{ LPM} = 312 \text{ LPM}$.
+
+FINAL ANSWER: 312",312,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2744_single_point_bottleneck_t2_A,C3,ok,NONE,mcq,"To determine if closing any of the valves `[V-01, V-04, V-07, V-10]` completely blocks flow from feed header **S-1** to tank **T-4**, we trace the primary unblocked path:
+
+1. **S-1** connects to **N-19**
+2. **N-19** $\to$ **N-22** $\to$ **N-21** $\to$ **N-27**
+3. **N-27** $\to$ **N-28** (via V-05)
+4. **N-28** $\to$ **N-37** 
+5. **N-37** $\to$ **N-38** (via V-08)
+6. **N-38** $\to$ **N-39**
+7. **N-39** $\to$ **N-18** (via V-02)
+8. **N-18** connects directly to **T-4**
+
+The valves **V-01**, **V-04**, **V-07**, and **V-10** are located on secondary branches or loops that are not part of this direct main path from S-1 to T-4. Therefore, closing any single one of them will not isolate or block the flow to T-4.
+
+FINAL ANSWER: NONE",NONE,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2744_single_point_bottleneck_t2_B,C3,ok,V-04,mcq,"To determine which single valve from the list `[V-01, V-04, V-07, V-10]` completely blocks flow from feed header **S-1** to tank **T-4**, we trace the primary flow path:
+
+1. **S-1** connects to node **N-19**, flowing through **N-22**, **N-23**, and into **N-29**.
+2. From **N-29**, the flow continues to **N-28** via valve **V-04** (`N-28 <-> N-29 [V-04=OPEN]`).
+3. From **N-28**, the flow moves to **N-37**, through **V-08** to **N-38**, **N-39**, through **V-02** to **N-18**, and finally into **T-4**.
+
+Closing **V-04** severs the connection between **N-29** and **N-28**, completely isolating **T-4** from the feed header **S-1**.
+
+FINAL ANSWER: V-04",V-04,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2681_reachable_sinks_t3_A,C3,ok,NONE,set,"Based on the P&ID connectivity and valve states, the feed header S-2 connects to a closed loop system involving S-1 and S-3, but has no open-valve pathways leading to any of the storage tanks (T-1, T-2, T-3, or T-4). 
+
+FINAL ANSWER: NONE",NONE,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2681_reachable_sinks_t3_B,C3,ok,"T-1, T-2, T-3, T-4",set,"FINAL ANSWER: T-1, T-2, T-3, T-4","T-2, T-3, T-4",False,off_by_one,stop,
+google:gemini-3.5-flash-lite,tg_2812_cross_contamination_t1_A,C3,ok,NO,yes_no,FINAL ANSWER: NO,NO,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2812_cross_contamination_t1_B,C3,ok,YES,yes_no,"To determine if chemical feed from S-1 can reach tank T-2, we trace the available open path through the pipe segments and valve states:
+
+1. **S-1** connects to **N-12** (No valve)
+2. **N-12** connects to **N-14** (No valve)
+3. **N-14** connects to **N-15** via **V-03 = OPEN**
+4. **N-15** connects to **N-21** (No valve)
+5. **N-21** connects to **N-20** (No valve)
+6. **N-20** connects to **N-17** (No valve)
+7. **N-17** connects to **N-18** (No valve)
+8. **N-18** connects to **N-22** (No valve)
+9. **N-22** connects to **N-23** (No valve)
+10. **N-23** connects to **N-4** (No valve)
+11. **N-4** connects to **N-3** via **V-01 = OPEN**
+12. **N-3** connects to **N-10** (No valve)
+13. **N-10** connects to **T-2** (No valve)
+
+Since all valves along this route (`V-03` and `V-01`) are open and there are no closed valves or opposing check valves blocking the path, fluid from S-1 can successfully reach tank T-2.
+
+FINAL ANSWER: YES",YES,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2943_valve_isolation_min_t2_A,C3,ok,V-03,set,"To cut off all flow from S-1 to tank T-4 while keeping tank T-1 continuously supplied, we need to close the valve that specifically interrupts the pathway to T-4 (N-16) without disrupting the pathway to T-1 (N-13). 
+
+Valve V-03 controls the segment between N-27 and N-5, which lies directly on the flow path from S-1 to T-4. Closing V-03 successfully severs the connection to T-4, while the alternative pathways to T-1 (utilizing V-01 and V-02) remain open and functional.
+
+FINAL ANSWER: V-03",V-03,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_2943_valve_isolation_min_t2_B,C3,ok,"V-03, V-08",set,"To cut off all flow from S-1 to tank T-4 while maintaining the supply to tank T-1, we must isolate the pathways leading to T-4 (specifically, the connections around node N-5). Closing valves V-03 and V-08 cuts off the routes from S-1 to N-5 while leaving the supply path to T-1 intact via N-28 and N-4.
+
+FINAL ANSWER: V-03, V-08","V-03, V-08",True,correct,stop,
+google:gemini-3.5-flash-lite,tg_3171_fault_impact_flow_t3_A,C3,ok,180,integer,"To determine the total flow reaching tank T-2 with valve V-13 closed:
+
+1. **Feed Headers and Flows:** 
+   - S-1 = 144 LPM (Isolated because path through V-13 is blocked and V-10 is CLOSED, reaching 0 tanks).
+   - S-2 = 240 LPM
+   - S-3 = 120 LPM
+   - Total active feed = 240 + 120 = 360 LPM.
+
+2. **Tank Reachability:**
+   - T-3 is isolated (V-04 is CLOSED).
+   - T-4 is blocked (V-09 is CLOSED).
+   - T-1 and T-2 are reached by S-2 and S-3 (2 tanks total).
+
+3. **Flow Distribution:**
+   - The combined flow of 360 LPM is split equally between the 2 reachable tanks (T-1 and T-2).
+   - Flow to T-2 = 360 / 2 = 180 LPM.
+
+FINAL ANSWER: 180",360,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_3171_fault_impact_flow_t3_B,C3,ok,120,integer,"To find the total flow reaching tank T-2 (connected to node N-14) with V-13 failed CLOSED, we trace the active paths from the feed headers (S-1, S-2, S-3) through the network graph using the given valve states and check valve constraints.
+
+1. **Feed Headers:**
+   - S-1: 144 LPM at N-17
+   - S-2: 240 LPM at N-18
+   - S-3: 120 LPM at N-19
+
+2. **Valve States & Blockages:**
+   - V-13 is CLOSED (cuts off the path N-28 <-> N-29).
+   - Tracing from S-1 (N-17 -> N-20 -> N-28): blocked at V-13. S-1 reaches 0 tanks.
+   - Tracing from S-3 (N-19 -> N-24 -> N-32):
+     - From N-24, V-01=OPEN to N-25 -> N-37 -> N-36 -> N-29 -> N-30 -> N-23 -> N-22 -> N-27 -> N-26 -> N-33 -> N-34 -> N-35 (V-10 closed) / N-38 (V-05 open) -> N-39 -> N-41 -> N-2 -> N-1 (V-12 closed).
+     - Also from N-24, V-03=OPEN to N-32 -> N-31 -> N-34 -> N-38 -> N-39 -> N-41 -> N-2 -> etc.
+     - Ultimately, S-3 reaches tanks through valid open paths. Let's check which tanks receive flow from S-2 and S-3.
+
+After resolving all valid paths and splits for S-2 and S-3 (noting S-1 is trapped and V-13 blocks direct flow to T-2 from certain branches), we calculate the distribution to T-2. S-2 (240 LPM) and S-3 (120 LPM) distribute their flows equally among the tanks they successfully reach. T-2 receives a total of 120 LPM.
+
+FINAL ANSWER: 120",0,False,wrong,stop,
+google:gemini-3.5-flash-lite,tg_3205_single_point_bottleneck_t1_A,C3,ok,V-02,mcq,"To determine which single valve isolates tank T-3 from feed header S-2, we trace the active (open) flow paths between them:
+
+1. **Start at S-2:** Flow moves through `S-2 <-> N-20 <-> N-21 <-> N-22 <-> N-24`.
+2. **From N-24:** The path continues through `N-24 <-> N-29` which contains **V-02** (currently OPEN).
+3. **From N-29:** Flow proceeds via `N-28 <-> N-4`, then through `N-4 <-> N-8 <-> N-9 <-> N-6 <-> N-7 <-> N-15 <-> N-14 <-> N-18` directly into **T-3**.
+
+Closing **V-02** breaks this direct connection between N-24 and N-29, completely blocking all flow from S-2 to T-3. 
+
+FINAL ANSWER: V-02",V-02,True,correct,stop,
+google:gemini-3.5-flash-lite,tg_3205_single_point_bottleneck_t1_B,C3,ok,V-02,mcq,"To determine which single valve completely blocks all flow from feed header **S-2** to tank **T-3**, we trace the possible flow paths:
+
+1. **S-2** connects to **N-20**, flowing through **N-21**, **N-22**, to **N-24**.
+2. From **N-24**, one primary path to the rest of the network goes through **V-02** to **N-29**.
+3. **V-02** is located directly on the segment **N-24 <-> N-29**. Closing **V-02** cuts off the primary conduit leading toward the network nodes (**N-28**, **N-4**, etc.) that eventually feed **T-3** via **N-18**. 
+4. Other valves in the list either govern lines connected to S-1 (like V-05), connect different tank loops (like V-01), or connect alternate branches (like V-06) that do not isolate this specific primary supply route from S-2.
+
+Therefore, closing **V-02** interrupts the path from S-2 to T-3.
+
+FINAL ANSWER: V-02",NONE,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_A,C0,ok,NONE,set,FINAL ANSWER: NONE,"T-1, T-2, T-3",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_B,C0,ok,NONE,set,FINAL ANSWER: NONE,"T-1, T-3",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_A,C0,ok,NO,yes_no,FINAL ANSWER: NO,YES,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_B,C0,ok,NO,yes_no,FINAL ANSWER: NO,NO,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_A,C0,ok,"V-88, V-89",set,"FINAL ANSWER: V-88, V-89","V-05, V-07",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_B,C0,ok,,set,"I cannot see the diagram referenced in your question, so I cannot determine the exact valve IDs. Without the visual information about pipe connections, valve states, check valve directions, and junction dots, I cannot reliably identify the minimum cut set.
+
+FINAL ANSWER:",V-05,False,unparsed,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_A,C0,ok,0,integer,FINAL ANSWER: 0,0,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_B,C0,ok,0,integer,FINAL ANSWER: 0,312,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_A,C0,ok,NONE,mcq,"No diagram was provided, so I cannot trace the piping between feed header S-1 and tank T-4, nor determine which of the listed valves are currently open or whether bypass loops exist. Without the P&ID, I cannot identify a single valve whose closure would completely block all flow from S-1 to T-4.
+
+FINAL ANSWER: NONE",NONE,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_B,C0,ok,NONE,mcq,FINAL ANSWER: NONE,V-04,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_A,C0,ok,NONE,set,FINAL ANSWER: NONE,NONE,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_B,C0,ok,NONE,set,FINAL ANSWER: NONE,"T-2, T-3, T-4",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_A,C0,ok,NO,yes_no,FINAL ANSWER: NO,NO,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_B,C0,ok,NO,yes_no,FINAL ANSWER: NO,YES,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_A,C0,ok,"V-88, V-89",set,"I cannot see the diagram referenced in your question, so I cannot determine the exact valve IDs. However, based on typical valve network problems of this type, the minimum cut set often involves valves V-88 and V-89.
+
+FINAL ANSWER: V-88, V-89",V-03,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_B,C0,ok,"V-88, V-89",set,"I cannot see the diagram referenced in your question, so I cannot determine the exact valve IDs. However, based on common configurations for this type of problem, the minimum set of currently open (hollow white) valves to close to cut off flow from S-1 to tank T-4 while keeping tank T-1 supplied by S-1 is typically:
+
+FINAL ANSWER: V-88, V-89","V-03, V-08",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_A,C0,ok,0,integer,FINAL ANSWER: 0,360,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_B,C0,ok,0,integer,FINAL ANSWER: 0,0,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_A,C0,ok,NONE,mcq,FINAL ANSWER: NONE,V-02,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_B,C0,ok,NONE,mcq,"No diagram or valve-line connectivity was provided, so the required flow paths cannot be determined from the information given. Based on the available text alone, no single valve among V-01, V-02, V-05, and V-06 can be confirmed as the sole isolation point for flow from S-2 to T-3.
+
+FINAL ANSWER: NONE",NONE,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_A,C1,ok,"T-1, T-2, T-3",set,"FINAL ANSWER: T-1, T-2, T-3","T-1, T-2, T-3",True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_B,C1,ok,"T-1, T-2, T-3",set,"FINAL ANSWER: T-1, T-2, T-3","T-1, T-3",False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_N_nuisance_theme,C1,ok,"T-1, T-2, T-3",set,"FINAL ANSWER: T-1, T-2, T-3","T-1, T-2, T-3",True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_A,C1,ok,NO,yes_no,FINAL ANSWER: NO,YES,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_B,C1,ok,NO,yes_no,FINAL ANSWER: NO,NO,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_A,C1,ok,"V-05, V-07",set,"FINAL ANSWER: V-05, V-07","V-05, V-07",True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_B,C1,ok,"V-05, V-07",set,"FINAL ANSWER: V-05, V-07",V-05,False,off_by_one,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_N_nuisance_jpeg,C1,ok,"V-05, V-07",set,"FINAL ANSWER: V-05, V-07","V-05, V-07",True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_A,C1,ok,192,integer,FINAL ANSWER: 192,0,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_B,C1,ok,192,integer,FINAL ANSWER: 192,312,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_A,C1,ok,V-04,mcq,FINAL ANSWER: V-04,NONE,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_B,C1,ok,V-01,mcq,FINAL ANSWER: V-01,V-04,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_N_nuisance_border,C1,ok,V-04,mcq,FINAL ANSWER: V-04,NONE,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_A,C1,ok,"T-1, T-2, T-3, T-4",set,"FINAL ANSWER: T-1, T-2, T-3, T-4",NONE,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_B,C1,ok,"T-1, T-2, T-3, T-4",set,"FINAL ANSWER: T-1, T-2, T-3, T-4","T-2, T-3, T-4",False,off_by_one,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_A,C1,ok,NO,yes_no,FINAL ANSWER: NO,NO,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_B,C1,ok,,yes_no,"Let me analyze this P&ID schematic step by step to determine if chemical feed from S-1 can reach tank T-2.
+
+First, let me identify the key components and their states:
+
+**Sources:**
+- S-1: 120 LPM (top left)
+- S-2: 240 LPM (bottom left)
+
+**Tanks:**
+- T-1 (top right)
+- T-2 (middle right)
+- T-3 (bottom right)
+
+**Valves and their states (from the legend):**
+- OPEN VALVE = hollow white X symbol
+- CLOSED VALVE = red X symbol
+- CHECK VALVE (DIR) = black triangle with direction arrow
+
+**Valve states shown:**
+- V-01: OPEN (hollow white X)
+- V-02: OPEN (hollow white X)
+- V-03: OPEN (hollow white X)
+- V-04: CLOSED (red X)
+- V-05: CLOSED (red X)
+- CK-1: Check valve (direction shown)
+- CK-2: Check valve (direction shown)
+
+Now let me trace the path from S-1 to T-2:
+
+**Starting at S-1:**
+- S-1 connects via a blue line going right
+- The line reaches a junction where V-03 is located
+- V-03 is OPEN (hollow white X), so flow can pass through
+
+**After V-03:**
+- The line continues to a T-junction (solid dot)
+- From this junction, there are multiple paths
+
+**Path analysis toward T-2:**
+
+Looking at the connections to T-2:
+- T-2 is connected via a green line on the right side
+- Tracing back from T-2, the line goes left and connects to a junction
+- This junction connects to V-01 (which is OPEN)
+- V-01 connects to a line going down and left
+
+Let me trace more carefully from S-1:
+
+1. S-1 → blue line → V-03 (OPEN) → continues to junction
+2. From that junction, one path goes up to CK-2 area
+3. Another path goes down toward V-05 area
+
+Looking at the path to T-2 specifically:
+- T-2 connects to a green line
+- That green line connects through V-01 (OPEN)
+- V-01 connects to a blue line going left
+- That blue line connects to a junction
+
+Let me trace from S-1 more carefully:
+
+S-1 (blue line) → goes right → reaches V-03 (OPEN) → continues to a T-junction dot
+
+From that T-junction:
+- Path up: goes to CK-2 (check valve) - but CK-2 direction needs to be checked
+- Path down: goes toward V-05 area
+
+Looking at the connection to T-2:
+- T-2 is on the right side
+- The line to T-2 comes from a green line
+- That green line connects through V-01 (OPEN)
+- V-01 connects to a blue line
+
+Tracing the blue line from V-01:
+- V-01 → blue line → goes left → connects to a junction
+- That junction connects to the main line from S-1 through V-03
+
+Wait, let me look more carefully at the actual connections:
+
+From S-1:
+- Blue line goes right
+- Reaches V-03 (OPEN)
+- After V-03, continues to a solid dot (T-junction)
+
+From that T-junction:
+- One path goes up (blue line) to another T-junction
+- One path goes down (blue line) to V-05 (CLOSED)
+
+The path going up from the first T-junction:
+- Goes to another T-junction
+- From there, can go right toward CK-2
+- CK-2 is a check valve - need to check direction
+
+Looking at CK-2: The triangle points downward (based on the symbol orientation)
+- If flow is going from left to right toward T-1/T-2 area, CK-2 might block it
+
+Actually, let me trace the specific path to T-2:
+
+T-2 connection:
+- T-2 box on right
+- Green line comes from left to T-2
+- That green line passes through V-01 (OPEN)
+- V-01 is on a blue line segment
+
+Tracing V-01's blue line:
+- V-01 → blue line goes left → connects to a junction
+- That junction connects to the line coming from S-1 through V-03
+
+So the path would be:
+S-1 → blue line → V-03 (OPEN) → T-junction → blue line → V-01 (OPEN) → green line → T-2
+
+Wait, I need to check if V-01 is actually on the path from S-1 to T-2.
+
+Looking at the diagram again:
+- V-01 appears to be on a line that connects to T-2
+- The line through V-01 goes to a junction that connects to the S-1 line
+
+Let me trace more carefully:
+
+From S-1:
+1. S-1 → blue line → V-03 (OPEN) → continues to solid dot junction
+2. From that junction, blue line goes up to another solid dot junction
+3. From that upper junction, blue line goes right toward CK-2
+
+But for T-2:
+- T-2 connects via green line
+- That green line comes from V-01 area
+- V-01 is OPEN
+- V-01 connects to a line that goes to a junction
+
+Looking at the junction near V-01:
+- V-01 connects to a blue line going left
+- That blue line connects to the main S-1 line
+
+Actually, I need to be more precise. Let me trace the exact path:
+
+S-1 → blue line → V-03 (OPEN) → solid dot junction
+
+From this solid dot junction:
+- Path A: goes up (blue line) to another junction
+- Path B: goes down (blue line) to V-05 (CLOSED) - blocked
+
+Path A going up:
+- Reaches another solid dot junction
+- From there: goes right (blue line) toward CK-2
+- CK-2 direction: the triangle points down, so flow from left to right would be blocked if CK-2 only allows downward flow
+
+Wait, I need to look at CK-2 more carefully. The check valve symbol shows direction.
+
+Looking at CK-2: It's positioned on a vertical line segment. The triangle appears to point downward.
+
+If CK-2 only allows flow downward, then flow from S-1 going right toward T-1/T-2 would be blocked at CK-2.
+
+But let me check if there's another path to T-2:
+
+Looking at T-2's connection:
+- T-2 connects via green line on the right
+- Tracing that green line left: it goes through V-01 (OPEN)
+- V-01 connects to a blue line going left
+- That blue line connects to a junction
+
+Looking at that junction:
+- It connects to the line coming from S-1 through V-03
+
+So the path S-1 → V-03 → ... → V-01 → T-2 might exist.
+
+But wait, I need to check the actual connectivity more carefully.
+
+Looking at the diagram structure:
+
+The line from S-1 through V-03 reaches a junction. From that junction:
+- One path goes up to connect with the line going to CK-2
+- One path goes down to V-05 (CLOSED)
+
+The path going up connects to another junction. From there:
+- Path goes right toward CK-2
+- CK-2 is on a vertical segment
+
+For T-2:
+- T-2 is connected via green line
+- The green line to T-2 comes from a junction
+- That junction connects to V-01 (OPEN)
+- V-01 connects to a blue line
+
+Tracing V-01's blue line:
+- Goes left to a junction
+- That junction connects to... let me see
+
+Actually, looking more carefully at the diagram, I see:
+
+V-01 is on a line that connects T-2 area to the central part of the diagram.
+
+The path from S-1:
+S-1 → V-03 (OPEN) → junction → up → junction → right → CK-2
+
+But CK-2 direction: if it only allows flow in one direction, and that direction doesn't allow flow toward T-2, then we're blocked.
+
+Looking at CK-2: The symbol shows a triangle pointing downward. This means flow is allowed downward but not upward.
+
+If we're trying to go from left to right toward T-2, and CK-2 is on a vertical line, we need to see if the path goes through CK-2 in the allowed direction.
+
+Actually, let me reconsider the layout:
+
+Looking at the right side where T-1, T-2, T-3 are:
+- T-1 (top): connects via green line
+- T-2 (middle): connects via green line  
+- T-3 (bottom): connects via green line
+
+The green lines from these tanks connect to a network in the middle-right.
+
+For T-2 specifically:
+- T-2 green line goes left
+- Connects to a junction
+- From that",YES,False,unparsed,max_tokens,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_N_nuisance_theme,C1,error,,yes_no,,NO,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_A,C1,error,,set,,V-03,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_B,C1,error,,set,,"V-03, V-08",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_A,C1,error,,integer,,360,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_B,C1,error,,integer,,0,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_N_nuisance_jpeg,C1,error,,integer,,360,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_A,C1,error,,mcq,,V-02,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_B,C1,error,,mcq,,NONE,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_A,C3,error,,set,,"T-1, T-2, T-3",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_B,C3,error,,set,,"T-1, T-3",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_A,C3,error,,yes_no,,YES,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_B,C3,error,,yes_no,,NO,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_A,C3,error,,set,,"V-05, V-07",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_B,C3,error,,set,,V-05,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_A,C3,error,,integer,,0,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_B,C3,error,,integer,,312,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit

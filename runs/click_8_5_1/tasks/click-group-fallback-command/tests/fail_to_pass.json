@@ -1,0 +1,9 @@
+[
+  "tests/test_group_fallback_command.py::test_fallback_invoked_for_unknown_subcommand",
+  "tests/test_group_fallback_command.py::test_known_subcommand_still_works",
+  "tests/test_group_fallback_command.py::test_no_fallback_preserves_original_behavior",
+  "tests/test_group_fallback_command.py::test_fallback_set_via_set_fallback",
+  "tests/test_group_fallback_command.py::test_fallback_missing_command_raises_badparameter",
+  "tests/test_group_fallback_command.py::test_recursive_fallback_raises_badparameter",
+  "tests/test_group_fallback_command.py::test_fallback_with_extra_arguments"
+]

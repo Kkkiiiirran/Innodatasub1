@@ -1,0 +1,229 @@
+{
+  "prior_baseline": {
+    "overall_prior_accuracy": 0.4,
+    "n": 20,
+    "by_skill": {
+      "barrier_impact": {
+        "n": 4,
+        "unique_answers": 2,
+        "majority_answer": "B1",
+        "prior_accuracy": 0.5
+      },
+      "multi_stop_feasibility": {
+        "n": 4,
+        "unique_answers": 2,
+        "majority_answer": "YES",
+        "prior_accuracy": 0.5
+      },
+      "rotated_compass_exit": {
+        "n": 4,
+        "unique_answers": 2,
+        "majority_answer": "N",
+        "prior_accuracy": 0.5
+      },
+      "scale_distance_m": {
+        "n": 4,
+        "unique_answers": 4,
+        "majority_answer": "90",
+        "prior_accuracy": 0.25
+      },
+      "shortest_legal_steps": {
+        "n": 4,
+        "unique_answers": 4,
+        "majority_answer": "11",
+        "prior_accuracy": 0.25
+      }
+    }
+  },
+  "by_model_condition": {
+    "google:gemini-3.5-flash-lite::C0": {
+      "n": 20,
+      "correct": 7,
+      "accuracy": 0.35,
+      "error_counts": {
+        "near_miss": 3,
+        "wrong": 7,
+        "correct": 7,
+        "planted_decoy": 3
+      },
+      "clean_finish_rate": 1.0,
+      "by_skill": {
+        "barrier_impact": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "multi_stop_feasibility": {
+          "n": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "rotated_compass_exit": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "scale_distance_m": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "shortest_legal_steps": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_tier": {
+        "1": {
+          "n": 8,
+          "correct": 3,
+          "accuracy": 0.375
+        },
+        "2": {
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.3333
+        },
+        "3": {
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.3333
+        }
+      }
+    },
+    "google:gemini-3.5-flash-lite::C1": {
+      "n": 25,
+      "correct": 8,
+      "accuracy": 0.32,
+      "error_counts": {
+        "unparsed": 1,
+        "near_miss": 2,
+        "wrong": 10,
+        "correct": 8,
+        "planted_decoy": 4
+      },
+      "clean_finish_rate": 0.96,
+      "by_skill": {
+        "barrier_impact": {
+          "n": 5,
+          "correct": 3,
+          "accuracy": 0.6
+        },
+        "multi_stop_feasibility": {
+          "n": 5,
+          "correct": 3,
+          "accuracy": 0.6
+        },
+        "rotated_compass_exit": {
+          "n": 5,
+          "correct": 2,
+          "accuracy": 0.4
+        },
+        "scale_distance_m": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "shortest_legal_steps": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_tier": {
+        "1": {
+          "n": 10,
+          "correct": 4,
+          "accuracy": 0.4
+        },
+        "2": {
+          "n": 7,
+          "correct": 2,
+          "accuracy": 0.2857
+        },
+        "3": {
+          "n": 8,
+          "correct": 2,
+          "accuracy": 0.25
+        }
+      }
+    },
+    "google:gemini-3.5-flash-lite::C3": {
+      "n": 20,
+      "correct": 9,
+      "accuracy": 0.45,
+      "error_counts": {
+        "correct": 9,
+        "wrong": 6,
+        "planted_decoy": 4,
+        "near_miss": 1
+      },
+      "clean_finish_rate": 1.0,
+      "by_skill": {
+        "barrier_impact": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "multi_stop_feasibility": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "rotated_compass_exit": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "scale_distance_m": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "shortest_legal_steps": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        }
+      },
+      "by_tier": {
+        "1": {
+          "n": 8,
+          "correct": 5,
+          "accuracy": 0.625
+        },
+        "2": {
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.3333
+        },
+        "3": {
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.3333
+        }
+      }
+    }
+  },
+  "causal_by_model": {
+    "google:gemini-3.5-flash-lite": {
+      "matched_c0_c1_n": 20,
+      "c0_blind_acc": 0.35,
+      "c1_visual_matched_c0_acc": 0.25,
+      "multimodal_gain": -0.1,
+      "matched_c1_c3_n": 20,
+      "c1_visual_matched_c3_acc": 0.25,
+      "c3_oracle_text_acc": 0.45,
+      "perception_gap_c3_minus_c1": 0.2,
+      "reasoning_gap_1_minus_c3": 0.55,
+      "twin_pairs_n": 10,
+      "twin_pair_accuracy": 0.0,
+      "twin_collapse_rate": 0.6,
+      "visual_sensitivity": 0.4,
+      "nuisance_pairs_n": 5,
+      "nuisance_flip_rate": 0.6,
+      "resolution_ablation": null
+    }
+  }
+}

@@ -1,0 +1,288 @@
+model,task_id,condition,status,parsed,question_type,response,ref_answer,correct,error_type,finish_reason,error
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_A,C0,ok,NONE,set,FINAL ANSWER: NONE,"T-1, T-2, T-3",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_B,C0,ok,NONE,set,FINAL ANSWER: NONE,"T-1, T-3",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_A,C0,ok,NO,yes_no,FINAL ANSWER: NO,YES,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_B,C0,ok,NO,yes_no,FINAL ANSWER: NO,NO,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_A,C0,ok,"V-88, V-89",set,"FINAL ANSWER: V-88, V-89","V-05, V-07",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_B,C0,ok,,set,"I cannot see the diagram referenced in your question, so I cannot determine the exact valve IDs. Without the visual information about pipe connections, valve states, check valve directions, and junction dots, I cannot reliably identify the minimum cut set.
+
+FINAL ANSWER:",V-05,False,unparsed,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_A,C0,ok,0,integer,FINAL ANSWER: 0,0,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_B,C0,ok,0,integer,FINAL ANSWER: 0,312,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_A,C0,ok,NONE,mcq,"No diagram was provided, so I cannot trace the piping between feed header S-1 and tank T-4, nor determine which of the listed valves are currently open or whether bypass loops exist. Without the P&ID, I cannot identify a single valve whose closure would completely block all flow from S-1 to T-4.
+
+FINAL ANSWER: NONE",NONE,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_B,C0,ok,NONE,mcq,FINAL ANSWER: NONE,V-04,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_A,C0,ok,NONE,set,FINAL ANSWER: NONE,NONE,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_B,C0,ok,NONE,set,FINAL ANSWER: NONE,"T-2, T-3, T-4",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_A,C0,ok,NO,yes_no,FINAL ANSWER: NO,NO,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_B,C0,ok,NO,yes_no,FINAL ANSWER: NO,YES,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_A,C0,ok,"V-88, V-89",set,"I cannot see the diagram referenced in your question, so I cannot determine the exact valve IDs. However, based on typical valve network problems of this type, the minimum cut set often involves valves V-88 and V-89.
+
+FINAL ANSWER: V-88, V-89",V-03,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_B,C0,ok,"V-88, V-89",set,"I cannot see the diagram referenced in your question, so I cannot determine the exact valve IDs. However, based on common configurations for this type of problem, the minimum set of currently open (hollow white) valves to close to cut off flow from S-1 to tank T-4 while keeping tank T-1 supplied by S-1 is typically:
+
+FINAL ANSWER: V-88, V-89","V-03, V-08",False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_A,C0,ok,0,integer,FINAL ANSWER: 0,360,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_B,C0,ok,0,integer,FINAL ANSWER: 0,0,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_A,C0,ok,NONE,mcq,FINAL ANSWER: NONE,V-02,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_B,C0,ok,NONE,mcq,"No diagram or valve-line connectivity was provided, so the required flow paths cannot be determined from the information given. Based on the available text alone, no single valve among V-01, V-02, V-05, and V-06 can be confirmed as the sole isolation point for flow from S-2 to T-3.
+
+FINAL ANSWER: NONE",NONE,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_A,C1,ok,"T-1, T-2, T-3",set,"FINAL ANSWER: T-1, T-2, T-3","T-1, T-2, T-3",True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_B,C1,ok,"T-1, T-2, T-3",set,"FINAL ANSWER: T-1, T-2, T-3","T-1, T-3",False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_N_nuisance_theme,C1,ok,"T-1, T-2, T-3",set,"FINAL ANSWER: T-1, T-2, T-3","T-1, T-2, T-3",True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_A,C1,ok,NO,yes_no,FINAL ANSWER: NO,YES,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_B,C1,ok,NO,yes_no,FINAL ANSWER: NO,NO,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_A,C1,ok,"V-05, V-07",set,"FINAL ANSWER: V-05, V-07","V-05, V-07",True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_B,C1,ok,"V-05, V-07",set,"FINAL ANSWER: V-05, V-07",V-05,False,off_by_one,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_N_nuisance_jpeg,C1,ok,"V-05, V-07",set,"FINAL ANSWER: V-05, V-07","V-05, V-07",True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_A,C1,ok,192,integer,FINAL ANSWER: 192,0,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_B,C1,ok,192,integer,FINAL ANSWER: 192,312,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_A,C1,ok,V-04,mcq,FINAL ANSWER: V-04,NONE,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_B,C1,ok,V-01,mcq,FINAL ANSWER: V-01,V-04,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_N_nuisance_border,C1,ok,V-04,mcq,FINAL ANSWER: V-04,NONE,False,planted_decoy,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_A,C1,ok,"T-1, T-2, T-3, T-4",set,"FINAL ANSWER: T-1, T-2, T-3, T-4",NONE,False,wrong,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_B,C1,ok,"T-1, T-2, T-3, T-4",set,"FINAL ANSWER: T-1, T-2, T-3, T-4","T-2, T-3, T-4",False,off_by_one,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_A,C1,ok,NO,yes_no,FINAL ANSWER: NO,NO,True,correct,stop,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_B,C1,ok,,yes_no,"Let me analyze this P&ID schematic step by step to determine if chemical feed from S-1 can reach tank T-2.
+
+First, let me identify the key components and their states:
+
+**Sources:**
+- S-1: 120 LPM (top left)
+- S-2: 240 LPM (bottom left)
+
+**Tanks:**
+- T-1 (top right)
+- T-2 (middle right)
+- T-3 (bottom right)
+
+**Valves and their states (from the legend):**
+- OPEN VALVE = hollow white X symbol
+- CLOSED VALVE = red X symbol
+- CHECK VALVE (DIR) = black triangle with direction arrow
+
+**Valve states shown:**
+- V-01: OPEN (hollow white X)
+- V-02: OPEN (hollow white X)
+- V-03: OPEN (hollow white X)
+- V-04: CLOSED (red X)
+- V-05: CLOSED (red X)
+- CK-1: Check valve (direction shown)
+- CK-2: Check valve (direction shown)
+
+Now let me trace the path from S-1 to T-2:
+
+**Starting at S-1:**
+- S-1 connects via a blue line going right
+- The line reaches a junction where V-03 is located
+- V-03 is OPEN (hollow white X), so flow can pass through
+
+**After V-03:**
+- The line continues to a T-junction (solid dot)
+- From this junction, there are multiple paths
+
+**Path analysis toward T-2:**
+
+Looking at the connections to T-2:
+- T-2 is connected via a green line on the right side
+- Tracing back from T-2, the line goes left and connects to a junction
+- This junction connects to V-01 (which is OPEN)
+- V-01 connects to a line going down and left
+
+Let me trace more carefully from S-1:
+
+1. S-1 → blue line → V-03 (OPEN) → continues to junction
+2. From that junction, one path goes up to CK-2 area
+3. Another path goes down toward V-05 area
+
+Looking at the path to T-2 specifically:
+- T-2 connects to a green line
+- That green line connects through V-01 (OPEN)
+- V-01 connects to a blue line going left
+- That blue line connects to a junction
+
+Let me trace from S-1 more carefully:
+
+S-1 (blue line) → goes right → reaches V-03 (OPEN) → continues to a T-junction dot
+
+From that T-junction:
+- Path up: goes to CK-2 (check valve) - but CK-2 direction needs to be checked
+- Path down: goes toward V-05 area
+
+Looking at the connection to T-2:
+- T-2 is on the right side
+- The line to T-2 comes from a green line
+- That green line connects through V-01 (OPEN)
+- V-01 connects to a blue line
+
+Tracing the blue line from V-01:
+- V-01 → blue line → goes left → connects to a junction
+- That junction connects to the main line from S-1 through V-03
+
+Wait, let me look more carefully at the actual connections:
+
+From S-1:
+- Blue line goes right
+- Reaches V-03 (OPEN)
+- After V-03, continues to a solid dot (T-junction)
+
+From that T-junction:
+- One path goes up (blue line) to another T-junction
+- One path goes down (blue line) to V-05 (CLOSED)
+
+The path going up from the first T-junction:
+- Goes to another T-junction
+- From there, can go right toward CK-2
+- CK-2 is a check valve - need to check direction
+
+Looking at CK-2: The triangle points downward (based on the symbol orientation)
+- If flow is going from left to right toward T-1/T-2 area, CK-2 might block it
+
+Actually, let me trace the specific path to T-2:
+
+T-2 connection:
+- T-2 box on right
+- Green line comes from left to T-2
+- That green line passes through V-01 (OPEN)
+- V-01 is on a blue line segment
+
+Tracing V-01's blue line:
+- V-01 → blue line goes left → connects to a junction
+- That junction connects to the line coming from S-1 through V-03
+
+So the path would be:
+S-1 → blue line → V-03 (OPEN) → T-junction → blue line → V-01 (OPEN) → green line → T-2
+
+Wait, I need to check if V-01 is actually on the path from S-1 to T-2.
+
+Looking at the diagram again:
+- V-01 appears to be on a line that connects to T-2
+- The line through V-01 goes to a junction that connects to the S-1 line
+
+Let me trace more carefully:
+
+From S-1:
+1. S-1 → blue line → V-03 (OPEN) → continues to solid dot junction
+2. From that junction, blue line goes up to another solid dot junction
+3. From that upper junction, blue line goes right toward CK-2
+
+But for T-2:
+- T-2 connects via green line
+- That green line comes from V-01 area
+- V-01 is OPEN
+- V-01 connects to a line that goes to a junction
+
+Looking at the junction near V-01:
+- V-01 connects to a blue line going left
+- That blue line connects to the main S-1 line
+
+Actually, I need to be more precise. Let me trace the exact path:
+
+S-1 → blue line → V-03 (OPEN) → solid dot junction
+
+From this solid dot junction:
+- Path A: goes up (blue line) to another junction
+- Path B: goes down (blue line) to V-05 (CLOSED) - blocked
+
+Path A going up:
+- Reaches another solid dot junction
+- From there: goes right (blue line) toward CK-2
+- CK-2 direction: the triangle points down, so flow from left to right would be blocked if CK-2 only allows downward flow
+
+Wait, I need to look at CK-2 more carefully. The check valve symbol shows direction.
+
+Looking at CK-2: It's positioned on a vertical line segment. The triangle appears to point downward.
+
+If CK-2 only allows flow downward, then flow from S-1 going right toward T-1/T-2 would be blocked at CK-2.
+
+But let me check if there's another path to T-2:
+
+Looking at T-2's connection:
+- T-2 connects via green line on the right
+- Tracing that green line left: it goes through V-01 (OPEN)
+- V-01 connects to a blue line going left
+- That blue line connects to a junction
+
+Looking at that junction:
+- It connects to the line coming from S-1 through V-03
+
+So the path S-1 → V-03 → ... → V-01 → T-2 might exist.
+
+But wait, I need to check the actual connectivity more carefully.
+
+Looking at the diagram structure:
+
+The line from S-1 through V-03 reaches a junction. From that junction:
+- One path goes up to connect with the line going to CK-2
+- One path goes down to V-05 (CLOSED)
+
+The path going up connects to another junction. From there:
+- Path goes right toward CK-2
+- CK-2 is on a vertical segment
+
+For T-2:
+- T-2 is connected via green line
+- The green line to T-2 comes from a junction
+- That junction connects to V-01 (OPEN)
+- V-01 connects to a blue line
+
+Tracing V-01's blue line:
+- Goes left to a junction
+- That junction connects to... let me see
+
+Actually, looking more carefully at the diagram, I see:
+
+V-01 is on a line that connects T-2 area to the central part of the diagram.
+
+The path from S-1:
+S-1 → V-03 (OPEN) → junction → up → junction → right → CK-2
+
+But CK-2 direction: if it only allows flow in one direction, and that direction doesn't allow flow toward T-2, then we're blocked.
+
+Looking at CK-2: The symbol shows a triangle pointing downward. This means flow is allowed downward but not upward.
+
+If we're trying to go from left to right toward T-2, and CK-2 is on a vertical line, we need to see if the path goes through CK-2 in the allowed direction.
+
+Actually, let me reconsider the layout:
+
+Looking at the right side where T-1, T-2, T-3 are:
+- T-1 (top): connects via green line
+- T-2 (middle): connects via green line  
+- T-3 (bottom): connects via green line
+
+The green lines from these tanks connect to a network in the middle-right.
+
+For T-2 specifically:
+- T-2 green line goes left
+- Connects to a junction
+- From that",YES,False,unparsed,max_tokens,
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_N_nuisance_theme,C1,error,,yes_no,,NO,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_A,C1,error,,set,,V-03,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_B,C1,error,,set,,"V-03, V-08",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_A,C1,error,,integer,,360,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_B,C1,error,,integer,,0,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_N_nuisance_jpeg,C1,error,,integer,,360,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_A,C1,error,,mcq,,V-02,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_B,C1,error,,mcq,,NONE,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_A,C3,error,,set,,"T-1, T-2, T-3",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2026_reachable_sinks_t1_B,C3,error,,set,,"T-1, T-3",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_A,C3,error,,yes_no,,YES,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2157_cross_contamination_t2_B,C3,error,,yes_no,,NO,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_A,C3,error,,set,,"V-05, V-07",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2773_valve_isolation_min_t3_B,C3,error,,set,,V-05,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_A,C3,error,,integer,,0,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2419_fault_impact_flow_t1_B,C3,error,,integer,,312,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_A,C3,error,,mcq,,NONE,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2744_single_point_bottleneck_t2_B,C3,error,,mcq,,V-04,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_A,C3,error,,set,,NONE,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2681_reachable_sinks_t3_B,C3,error,,set,,"T-2, T-3, T-4",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_A,C3,error,,yes_no,,NO,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2812_cross_contamination_t1_B,C3,error,,yes_no,,YES,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_A,C3,error,,set,,V-03,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_2943_valve_isolation_min_t2_B,C3,error,,set,,"V-03, V-08",False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_A,C3,error,,integer,,360,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3171_fault_impact_flow_t3_B,C3,error,,integer,,0,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_A,C3,error,,mcq,,V-02,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit
+openrouter:nvidia/nemotron-3.5-super-vl:free,tg_3205_single_point_bottleneck_t1_B,C3,error,,mcq,,NONE,False,api_error,error,RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit

@@ -1,0 +1,35 @@
+{
+  "clean_tasks": 25,
+  "clean_witness_agreed": 25,
+  "total_mutations": 150,
+  "mutations_caught": 150,
+  "detection_rate": 1.0,
+  "by_mutation_type": {
+    "erase_hazard": {
+      "total": 25,
+      "caught": 25
+    },
+    "add_fake_rack": {
+      "total": 25,
+      "caught": 25
+    },
+    "flip_chevron": {
+      "total": 25,
+      "caught": 25
+    },
+    "rotate_compass": {
+      "total": 25,
+      "caught": 25
+    },
+    "corrupt_scale_bar": {
+      "total": 25,
+      "caught": 25
+    },
+    "swap_markers": {
+      "total": 25,
+      "caught": 25
+    }
+  },
+  "missed_examples": [],
+  "documented_scope": "Detects hazard cone erasure, fake rack insertion, 1-way chevron reversal, compass rotation tampering, scale-bar width corruption, and marker badge swaps purely from PNG pixels."
+}

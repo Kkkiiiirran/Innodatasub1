@@ -1,0 +1,109 @@
+AUDIT PASSED: True
+FAILURES: []
+{
+  "dataset": {
+    "tasks_path": "tasks\\pilot\\tasks.jsonl",
+    "record_count": 25,
+    "hash_mismatches": 0,
+    "variant_counts": {
+      "base": 10,
+      "twin": 10,
+      "nuisance_theme": 3,
+      "nuisance_jpeg": 2
+    },
+    "skill_counts": {
+      "shortest_legal_steps": 5,
+      "rotated_compass_exit": 5,
+      "scale_distance_m": 5,
+      "multi_stop_feasibility": 5,
+      "barrier_impact": 5
+    },
+    "tier_counts": {
+      "1": 10,
+      "2": 7,
+      "3": 8
+    },
+    "prior_rates": {
+      "shortest_legal_steps": {
+        "majority_value": "11",
+        "majority_rate": 0.25,
+        "n": 4
+      },
+      "rotated_compass_exit": {
+        "majority_value": "N",
+        "majority_rate": 0.5,
+        "n": 4
+      },
+      "scale_distance_m": {
+        "majority_value": "90",
+        "majority_rate": 0.25,
+        "n": 4
+      },
+      "multi_stop_feasibility": {
+        "majority_value": "YES",
+        "majority_rate": 0.5,
+        "n": 4
+      },
+      "barrier_impact": {
+        "majority_value": "B1",
+        "majority_rate": 0.5,
+        "n": 4
+      }
+    }
+  },
+  "selftest": {
+    "clean_tasks": 25,
+    "clean_witness_agreed": 25,
+    "total_mutations": 150,
+    "mutations_caught": 150,
+    "detection_rate": 1.0,
+    "by_mutation_type": {
+      "erase_hazard": {
+        "total": 25,
+        "caught": 25
+      },
+      "add_fake_rack": {
+        "total": 25,
+        "caught": 25
+      },
+      "flip_chevron": {
+        "total": 25,
+        "caught": 25
+      },
+      "rotate_compass": {
+        "total": 25,
+        "caught": 25
+      },
+      "corrupt_scale_bar": {
+        "total": 25,
+        "caught": 25
+      },
+      "swap_markers": {
+        "total": 25,
+        "caught": 25
+      }
+    },
+    "missed_examples": [],
+    "documented_scope": "Detects hazard cone erasure, fake rack insertion, 1-way chevron reversal, compass rotation tampering, scale-bar width corruption, and marker badge swaps purely from PNG pixels."
+  },
+  "eval_audit": {
+    "responses_count": 65,
+    "recomputed": {
+      "google:gemini-3.5-flash-lite::C0": {
+        "n": 20,
+        "correct": 7,
+        "acc": 0.35
+      },
+      "google:gemini-3.5-flash-lite::C1": {
+        "n": 25,
+        "correct": 8,
+        "acc": 0.32
+      },
+      "google:gemini-3.5-flash-lite::C3": {
+        "n": 20,
+        "correct": 9,
+        "acc": 0.45
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[
+  "tests/test_click_result_json_helpers.py::test_json_parses_correctly",
+  "tests/test_click_result_json_helpers.py::test_json_respects_encoding_parameter",
+  "tests/test_click_result_json_helpers.py::test_unknown_encoding_raises_lookup_error",
+  "tests/test_click_result_json_helpers.py::test_empty_output_raises_bad_parameter",
+  "tests/test_click_result_json_helpers.py::test_invalid_json_raises_bad_parameter",
+  "tests/test_click_result_json_helpers.py::test_assert_json_equal_successful",
+  "tests/test_click_result_json_helpers.py::test_assert_json_equal_mismatch_raises_assertion_error",
+  "tests/test_click_result_json_helpers.py::test_assert_json_equal_propagates_bad_parameter"
+]

@@ -1,0 +1,28 @@
+{
+  "_note": "MOCKUP NUMBERS for the Track 2 deck. Replace every value with the real result after the final run, then rebuild with: python ppt/build_deck_t2.py --final. Percentages are whole numbers (0-100).",
+  "dataset": {"base": 150, "twin": 150, "nuisance": 60},
+  "funnel": {"sampled": 468, "legibility": 31, "witness_disagree": 44, "answer_leak": 6, "duplicate": 27},
+  "validity": {"witness_agree": 360, "selftest_total": 240, "selftest_caught": 240, "rebuild_identical": 360, "answer_leaks": 0},
+  "selftest_by_type": {"flip_valve": [40, 40], "toggle_junction": [40, 40], "flip_check": [40, 40],
+                       "cut_pipe": [40, 40], "swap_valve_tags": [40, 40], "corrupt_lpm": [40, 40]},
+  "skills": {
+    "reachable_sinks":         {"answer": "set",    "prior": 19, "claude": 58, "gemini": 49},
+    "cross_contamination":     {"answer": "yes/no", "prior": 50, "claude": 63, "gemini": 58},
+    "valve_isolation_min":     {"answer": "set",    "prior": 22, "claude": 31, "gemini": 27},
+    "fault_impact_flow":       {"answer": "number", "prior": 11, "claude": 44, "gemini": 38},
+    "single_point_bottleneck": {"answer": "choice", "prior": 27, "claude": 59, "gemini": 48}
+  },
+  "tiers": {"claude": [71, 49, 32], "gemini": [64, 42, 26]},
+  "models": [
+    {"name": "Claude Opus 4.6",     "short": "Claude",    "kind": "frontier", "c0": 23, "c1": 51, "c3": 88, "pair": 29, "collapse": 41, "flip": 8},
+    {"name": "Gemini 3 Flash",      "short": "Gemini",    "kind": "frontier", "c0": 21, "c1": 44, "c3": 83, "pair": 22, "collapse": 48, "flip": 11},
+    {"name": "Qwen3-VL-4B",         "short": "Qwen3-VL",  "kind": "open",     "c0": 20, "c1": 24, "c3": 52, "pair": 6,  "collapse": 63, "flip": 19},
+    {"name": "InternVL3.5-4B",      "short": "InternVL",  "kind": "open",     "c0": 18, "c1": 21, "c3": 47, "pair": 5,  "collapse": 66, "flip": 22},
+    {"name": "Gemma-4-E4B (4-bit)", "short": "Gemma",     "kind": "open",     "c0": 17, "c1": 19, "c3": 44, "pair": 4,  "collapse": 69, "flip": 24}
+  ],
+  "errors": {"planted_decoy": 38, "wrong": 29, "off_by_one": 17, "near_miss": 8, "unparsed": 8},
+  "ablation": {"bridge_arc": 63, "plain_crossing": 38, "qwen_low_res": 18, "qwen_high_res": 24, "gemma_low_res": 15, "gemma_high_res": 19},
+  "cost": {"frontier_calls": 2160, "open_calls": 3240, "spend_usd": 0, "gen_min": 9, "verify_min": 14, "selftest_min": 6,
+           "frontier_eval_min": 55, "open_eval_min": 216, "gpu_hours": 3.6},
+  "product": {"envs": 360, "sft": 360}
+}

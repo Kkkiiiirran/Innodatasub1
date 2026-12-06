@@ -1,0 +1,24 @@
+schema_version = "1.4"
+artifacts = ["/app/src"]
+
+[metadata]
+slug = "click-option-help-groups"
+title = "Add option help grouping for clearer help output"
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+archetype = "Help Formatting and Output Presentation"
+slot_id = "slot_4_help_formatting"
+generator = "click-task-factory"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 900.0
+user = "1000:1000"
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0

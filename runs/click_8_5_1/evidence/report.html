@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track 1 Coding Task Factory — 7-Dimension Evidence</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem; background: #0f172a; color: #e2e8f0; }
+  h1, h2, h3 { color: #f8fafc; }
+  .meta { color: #94a3b8; margin-bottom: 1.5rem; font-size: 0.92rem; line-height: 1.6; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .kpi { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem; }
+  .kpi .val { font-size: 1.55rem; font-weight: 700; color: #38bdf8; margin-top: 0.25rem; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; background: #1e293b; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 0.65rem 0.8rem; border-bottom: 1px solid #334155; text-align: left; font-size: 0.88rem; vertical-align: top; }
+  th { background: #0b1220; color: #cbd5e1; }
+  code { background: #0b1220; padding: 0.15rem 0.35rem; border-radius: 4px; color: #7dd3fc; }
+  .badge { padding: 0.18rem 0.48rem; border-radius: 999px; font-weight: 600; font-size: 0.78rem; display: inline-block; }
+  .ok { background: #064e3b; color: #6ee7b7; }
+  .warn { background: #78350f; color: #fcd34d; }
+  .fail { background: #7f1d1d; color: #fca5a5; }
+  .m-diag { background: #065f46; color: #a7f3d0; font-weight: 700; text-align: center; }
+  .m-zero { background: #1e293b; color: #94a3b8; text-align: center; }
+  .m-bad { background: #7f1d1d; color: #fecaca; font-weight: 700; text-align: center; }
+  .m-na { color: #64748b; text-align: center; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem; }
+  ul { padding-left: 1.1rem; }
+  li { margin-bottom: 0.4rem; font-size: 0.86rem; }
+</style>
+</head>
+<body>
+  <h1>Track 1 Coding Task Factory — 7-Dimension Evidence Report</h1>
+  <div class="meta">
+    Repository: <code>https://github.com/pallets/click</code> @ <code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code> (seed=1)<br>
+    Generator: <code>groq/openai/gpt-oss-120b</code>
+    | Weak Juror: <code>groq/openai/gpt-oss-20b</code>
+    | Calls: 64 live / 0 cached
+    | Tokens: 42,152 | Spend: $0.00 (equiv $0.006)
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div>Reliability (Validated / 1st-Pass)</div><div class="val">5/5 (0%)</div></div>
+    <div class="kpi"><div>Difficulty (Weak Juror)</div><div class="val">67% (0/1 hard)</div></div>
+    <div class="kpi"><div>Variation (Jaccard Overlap)</div><div class="val">max 0.05 / mean 0.03</div></div>
+    <div class="kpi"><div>Fairness (Lexical Gate)</div><div class="val">0 / 5</div></div>
+    <div class="kpi"><div>Regression (Mean P2P Slice)</div><div class="val">2434 / 2434</div></div>
+    <div class="kpi"><div>Mean AST Mutant Kill</div><div class="val">93.3%</div></div>
+    <div class="kpi"><div>5x5 Matrix Diagonal</div><div class="val">PASS</div></div>
+  </div>
+
+  <h2>Task Validation &amp; 7-Dimension Summary</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Task &amp; Symbols</th><th>Subsystem &times; Shape</th><th>F2P / P2P Slice</th>
+        <th>Lint / Fair</th><th>nop / oracle</th><th>AST Mutants</th>
+        <th>Weak Juror</th><th>Repairs / Str</th><th>Efficiency</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+                <td><strong>click-port-range-type</strong><br><small>Add PortRange ParamType for validating TCP/UDP port numbers</small><br><code>PortRange, PORT_RANGE</code></td>
+                <td>ParamType Parsing and Validation<br><small></small></td>
+                <td>35 / 2434</td>
+                <td><span class="badge ok">PASS</span> <span class="badge warn">WARN</span></td>
+                <td><span class="badge ok">0.0</span> / <span class="badge ok">1.0</span></td>
+                <td><span class="badge ok">100%</span></td>
+                <td><span class="badge warn">2/3</span> <small>(r=0)</small></td>
+                <td>0 / 0</td>
+                <td>0 tok<br><small>$0.00 (eq $0.000) / 0s</small></td>
+            </tr><tr>
+                <td><strong>click-option-max-count</strong><br><small>Declarative max_count constraint for Option</small><br><code>Option.max_count</code></td>
+                <td>Option Input Constraint and Precedence Policy<br><small></small></td>
+                <td>7 / 2434</td>
+                <td><span class="badge ok">PASS</span> <span class="badge warn">WARN</span></td>
+                <td><span class="badge ok">0.0</span> / <span class="badge ok">1.0</span></td>
+                <td><span class="badge ok">83%</span></td>
+                <td><span class="badge warn">N/A</span></td>
+                <td>5 / 0</td>
+                <td>0 tok<br><small>$0.00 (eq $0.000) / 0s</small></td>
+            </tr><tr>
+                <td><strong>click-group-fallback-command</strong><br><small>Add fallback subcommand support to click.Group</small><br><code>Group.fallback_command, Group.set_fallback</code></td>
+                <td>Command and Group Execution Lifecycle<br><small></small></td>
+                <td>7 / 2434</td>
+                <td><span class="badge ok">PASS</span> <span class="badge warn">WARN</span></td>
+                <td><span class="badge ok">0.0</span> / <span class="badge ok">1.0</span></td>
+                <td><span class="badge ok">83%</span></td>
+                <td><span class="badge warn">N/A</span></td>
+                <td>1 / 0</td>
+                <td>0 tok<br><small>$0.00 (eq $0.000) / 0s</small></td>
+            </tr><tr>
+                <td><strong>click-option-help-groups</strong><br><small>Add option help grouping for clearer help output</small><br><code>Option.help_group</code></td>
+                <td>Help Formatting and Output Presentation<br><small></small></td>
+                <td>5 / 2434</td>
+                <td><span class="badge ok">PASS</span> <span class="badge warn">WARN</span></td>
+                <td><span class="badge ok">0.0</span> / <span class="badge ok">1.0</span></td>
+                <td><span class="badge ok">100%</span></td>
+                <td><span class="badge warn">N/A</span></td>
+                <td>0 / 0</td>
+                <td>0 tok<br><small>$0.00 (eq $0.000) / 0s</small></td>
+            </tr><tr>
+                <td><strong>click-result-json-helpers</strong><br><small>Add JSON parsing and assertion helpers to click.testing.Result</small><br><code>Result.json, Result.assert_json_equal</code></td>
+                <td>CliRunner Invocation and Result Inspection<br><small></small></td>
+                <td>8 / 2434</td>
+                <td><span class="badge ok">PASS</span> <span class="badge warn">WARN</span></td>
+                <td><span class="badge ok">0.0</span> / <span class="badge ok">1.0</span></td>
+                <td><span class="badge ok">100%</span></td>
+                <td><span class="badge warn">N/A</span></td>
+                <td>1 / 0</td>
+                <td>0 tok<br><small>$0.00 (eq $0.000) / 0s</small></td>
+            </tr>
+    </tbody>
+  </table>
+
+  <h2>5x5 Cross-Task Orthogonality Matrix (Patch Row &times; Test Column)</h2>
+  <table>
+    <thead><tr><th>Patch \ Tests</th><th>click-port-range-type</th><th>click-option-max-count</th><th>click-group-fallback-command</th><th>click-option-help-groups</th><th>click-result-json-helpers</th></tr></thead>
+    <tbody><tr><th>click-port-range-type</th><td class="m-diag">1.0</td><td class="m-zero">0.0</td><td class="m-zero">0.0</td><td class="m-zero">0.0</td><td class="m-zero">0.0</td></tr><tr><th>click-option-max-count</th><td class="m-zero">0.0</td><td class="m-diag">1.0</td><td class="m-zero">0.0</td><td class="m-zero">0.0</td><td class="m-zero">0.0</td></tr><tr><th>click-group-fallback-command</th><td class="m-zero">0.0</td><td class="m-zero">0.0</td><td class="m-diag">1.0</td><td class="m-zero">0.0</td><td class="m-zero">0.0</td></tr><tr><th>click-option-help-groups</th><td class="m-zero">0.0</td><td class="m-zero">0.0</td><td class="m-zero">0.0</td><td class="m-diag">1.0</td><td class="m-zero">0.0</td></tr><tr><th>click-result-json-helpers</th><td class="m-zero">0.0</td><td class="m-zero">0.0</td><td class="m-zero">0.0</td><td class="m-zero">0.0</td><td class="m-diag">1.0</td></tr></tbody>
+  </table>
+
+  <h2>Measured Pairwise Variation (Jaccard Similarity)</h2>
+        <table>
+          <thead><tr><th>Pair</th><th>Symbols</th><th>P2P Slice</th><th>Spec Terms</th><th>Mean Similarity</th></tr></thead>
+          <tbody><tr><td>click-option-max-count / click-option-help-groups</td><td>0.15</td><td>0.00</td><td>0.00</td><td><strong>0.05</strong></td></tr><tr><td>click-group-fallback-command / click-option-help-groups</td><td>0.00</td><td>0.00</td><td>0.13</td><td><strong>0.04</strong></td></tr><tr><td>click-option-help-groups / click-result-json-helpers</td><td>0.00</td><td>0.00</td><td>0.12</td><td><strong>0.04</strong></td></tr><tr><td>click-port-range-type / click-group-fallback-command</td><td>0.00</td><td>0.00</td><td>0.11</td><td><strong>0.04</strong></td></tr><tr><td>click-port-range-type / click-option-help-groups</td><td>0.00</td><td>0.00</td><td>0.09</td><td><strong>0.03</strong></td></tr><tr><td>click-group-fallback-command / click-result-json-helpers</td><td>0.00</td><td>0.00</td><td>0.09</td><td><strong>0.03</strong></td></tr><tr><td>click-port-range-type / click-result-json-helpers</td><td>0.00</td><td>0.00</td><td>0.09</td><td><strong>0.03</strong></td></tr><tr><td>click-option-max-count / click-group-fallback-command</td><td>0.00</td><td>0.00</td><td>0.00</td><td><strong>0.00</strong></td></tr><tr><td>click-option-max-count / click-result-json-helpers</td><td>0.00</td><td>0.00</td><td>0.00</td><td><strong>0.00</strong></td></tr><tr><td>click-port-range-type / click-option-max-count</td><td>0.00</td><td>0.00</td><td>0.00</td><td><strong>0.00</strong></td></tr></tbody>
+        </table>
+
+  <h2>Diff-Scoped AST Mutation &amp; Jury History</h2>
+  <div class="grid2"><div class='card'><h3>click-port-range-type</h3><strong>AST Mutants:</strong><ul><li><span class='badge ok'>KILLED</span> <code>M01_TamperReturn</code> — src/click/types.py:1449 mutated `return` value to `None`</li><li><span class='badge ok'>KILLED</span> <code>M03_InvertIfCond</code> — src/click/types.py:1461 negated `if` guard condition</li><li><span class='badge ok'>KILLED</span> <code>M10_FlipBoolConst</code> — src/click/types.py:1438 flipped boolean constant False -&gt; True</li><li><span class='badge ok'>KILLED</span> <code>M13_FlipBinOp</code> — src/click/types.py:1449 flipped arithmetic operator to &#x27;-&#x27;</li><li><span class='badge ok'>KILLED</span> <code>M19_FlipBoolOp</code> — src/click/types.py:1499 flipped boolean operator to &#x27;or&#x27;</li><li><span class='badge ok'>KILLED</span> <code>M22_InvertCompare</code> — src/click/types.py:1483 flipped comparison to &#x27;&gt;=&#x27;</li></ul><strong>Jury History:</strong><ul><li>Not measured</li></ul></div><div class='card'><h3>click-option-max-count</h3><strong>AST Mutants:</strong><ul><li><span class='badge ok'>KILLED</span> <code>M01_InvertIfCond</code> — src/click/core.py:3052 negated `if` guard condition</li><li><span class='badge ok'>KILLED</span> <code>M05_TamperReturn</code> — src/click/core.py:3728 mutated `return` value to `None`</li><li><span class='badge ok'>KILLED</span> <code>M06_InvertCompare</code> — src/click/core.py:3052 flipped comparison to &#x27;is&#x27;</li><li><span class='badge ok'>KILLED</span> <code>M10_FlipBoolOp</code> — src/click/core.py:3070 flipped boolean operator to &#x27;or&#x27;</li><li><span class='badge ok'>KILLED</span> <code>M15_DropRaise</code> — src/click/core.py:3054 replaced `raise` guard with `pass`</li><li><span class='badge fail'>SURVIVED</span> <code>M21_FlipBoolConst</code> — src/click/core.py:3057 flipped boolean constant True -&gt; False</li></ul><strong>Jury History:</strong><ul><li>Not measured</li></ul></div><div class='card'><h3>click-group-fallback-command</h3><strong>AST Mutants:</strong><ul><li><span class='badge ok'>KILLED</span> <code>M01_InvertIfCond</code> — src/click/core.py:2121 negated `if` guard condition</li><li><span class='badge ok'>KILLED</span> <code>M02_InvertCompare</code> — src/click/core.py:2121 flipped comparison to &#x27;is&#x27;</li><li><span class='badge ok'>KILLED</span> <code>M05_TamperReturn</code> — src/click/core.py:2140 mutated `return` value to `None`</li><li><span class='badge fail'>SURVIVED</span> <code>M07_DropRaise</code> — src/click/core.py:2123 replaced `raise` guard with `pass`</li><li><span class='badge ok'>KILLED</span> <code>M03_InvertIfCond</code> — src/click/core.py:2122 negated `if` guard condition</li><li><span class='badge ok'>KILLED</span> <code>M06_InvertCompare</code> — src/click/core.py:2122 flipped comparison to &#x27;!=&#x27;</li></ul><strong>Jury History:</strong><ul><li>Not measured</li></ul></div><div class='card'><h3>click-option-help-groups</h3><strong>AST Mutants:</strong><ul><li><span class='badge ok'>KILLED</span> <code>M01_InvertIfCond</code> — src/click/core.py:3017 negated `if` guard condition</li><li><span class='badge ok'>KILLED</span> <code>M05_FlipBoolOp</code> — src/click/core.py:3017 flipped boolean operator to &#x27;or&#x27;</li><li><span class='badge ok'>KILLED</span> <code>M06_DropRaise</code> — src/click/core.py:3018 replaced `raise` guard with `pass`</li><li><span class='badge ok'>KILLED</span> <code>M07_InvertCompare</code> — src/click/core.py:1307 flipped comparison to &#x27;is&#x27;</li><li><span class='badge ok'>KILLED</span> <code>M02_InvertIfCond</code> — src/click/core.py:1303 negated `if` guard condition</li><li><span class='badge ok'>KILLED</span> <code>M10_FlipBoolOp</code> — src/click/core.py:1308 flipped boolean operator to &#x27;and&#x27;</li></ul><strong>Jury History:</strong><ul><li>Not measured</li></ul></div><div class='card'><h3>click-result-json-helpers</h3><strong>AST Mutants:</strong><ul><li><span class='badge ok'>KILLED</span> <code>M01_InvertIfCond</code> — src/click/testing.py:325 negated `if` guard condition</li><li><span class='badge ok'>KILLED</span> <code>M04_DropRaise</code> — src/click/testing.py:326 replaced `raise` guard with `pass`</li><li><span class='badge ok'>KILLED</span> <code>M05_InvertCompare</code> — src/click/testing.py:328 flipped comparison to &#x27;is not&#x27;</li><li><span class='badge ok'>KILLED</span> <code>M06_TamperReturn</code> — src/click/testing.py:333 mutated `return` value to `None`</li><li><span class='badge ok'>KILLED</span> <code>M02_InvertIfCond</code> — src/click/testing.py:328 negated `if` guard condition</li><li><span class='badge ok'>KILLED</span> <code>M08_DropRaise</code> — src/click/testing.py:346 replaced `raise` guard with `pass`</li></ul><strong>Jury History:</strong><ul><li>Not measured</li></ul></div></div>
+</body>
+</html>

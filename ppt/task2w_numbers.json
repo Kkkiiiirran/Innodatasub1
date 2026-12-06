@@ -1,0 +1,27 @@
+{
+  "_note": "MOCKUP NUMBERS for the Track 2 WarehouseRoute deck. Replace every value with the real result after the final run, then rebuild with: python ppt/build_deck_t2w.py --final. Percentages are whole numbers (0-100). The funnel must add up to base + twin + nuisance. Appendix B reads the real task2/warehouse_route/evidence/selftest.json instead of this file.",
+  "dataset": {"base": 150, "twin": 150, "nuisance": 60},
+  "funnel": {"sampled": 452, "legibility": 28, "witness_disagree": 38, "answer_leak": 5, "duplicate": 21},
+  "validity": {"witness_agree": 360, "selftest_total": 360, "selftest_caught": 360, "rebuild_identical": 360, "answer_leaks": 0},
+  "skills": {
+    "shortest_legal_steps":   {"answer": "integer",  "prior": 12, "claude": 44, "gemini": 36},
+    "rotated_compass_exit":   {"answer": "compass",  "prior": 24, "claude": 31, "gemini": 24},
+    "scale_distance_m":       {"answer": "integer",  "prior": 10, "claude": 52, "gemini": 45},
+    "multi_stop_feasibility": {"answer": "yes/no",   "prior": 50, "claude": 61, "gemini": 56},
+    "barrier_impact":         {"answer": "bin ID",   "prior": 31, "claude": 49, "gemini": 42}
+  },
+  "tiers": {"claude": [64, 46, 32], "gemini": [55, 40, 27]},
+  "models": [
+    {"name": "Claude Opus 4.6",     "short": "Claude",    "kind": "frontier", "c0": 22, "c1": 47, "c3": 86, "pair": 26, "collapse": 43, "flip": 9},
+    {"name": "Gemini 3 Flash",      "short": "Gemini",    "kind": "frontier", "c0": 20, "c1": 41, "c3": 80, "pair": 19, "collapse": 50, "flip": 12},
+    {"name": "Qwen3-VL-4B",         "short": "Qwen3-VL",  "kind": "open",     "c0": 19, "c1": 23, "c3": 49, "pair": 5,  "collapse": 64, "flip": 18},
+    {"name": "InternVL3.5-4B",      "short": "InternVL",  "kind": "open",     "c0": 17, "c1": 20, "c3": 45, "pair": 4,  "collapse": 67, "flip": 21},
+    {"name": "Gemma-4-E4B (4-bit)", "short": "Gemma",     "kind": "open",     "c0": 16, "c1": 18, "c3": 42, "pair": 3,  "collapse": 70, "flip": 23}
+  ],
+  "errors": {"planted_decoy": 41, "wrong": 27, "off_by_one": 16, "near_miss": 9, "unparsed": 7},
+  "ablation": {"north_up": 63, "north_rotated": 24, "scale_labelled": 58, "scale_unlabelled": 31,
+               "qwen_low_res": 17, "qwen_high_res": 22, "gemma_low_res": 14, "gemma_high_res": 18},
+  "cost": {"frontier_calls": 2160, "open_calls": 3240, "spend_usd": 0, "gen_min": 11, "verify_min": 16, "selftest_min": 7,
+           "frontier_eval_min": 55, "open_eval_min": 216, "gpu_hours": 3.6},
+  "product": {"envs": 360, "sft": 360}
+}

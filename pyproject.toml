@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "click-task-factory"
+version = "0.1.0"
+description = "Automated Track 1 Coding Task Factory emitting Harbor v0.25.x benchmark bundles for pallets/click"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "harbor==0.25.*",
+    "openai>=1.0.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "typer>=0.12.0",
+]
+
+[project.scripts]
+task-factory = "task_factory.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

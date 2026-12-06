@@ -1,0 +1,7 @@
+[
+  "tests/test_click_option_help_groups.py::test_grouped_options_appear_under_custom_heading",
+  "tests/test_click_option_help_groups.py::test_group_and_default_order_respects_first_occurrence",
+  "tests/test_click_option_help_groups.py::test_hidden_options_are_never_shown",
+  "tests/test_click_option_help_groups.py::test_non_string_help_group_raises_type_error",
+  "tests/test_click_option_help_groups.py::test_all_options_hidden_results_in_no_custom_heading"
+]

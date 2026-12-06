@@ -1,0 +1,407 @@
+{
+  "prior_baseline": {
+    "overall_prior_accuracy": 0.4,
+    "n": 20,
+    "by_skill": {
+      "cross_contamination": {
+        "n": 4,
+        "unique_answers": 2,
+        "majority_answer": "YES",
+        "prior_accuracy": 0.5
+      },
+      "fault_impact_flow": {
+        "n": 4,
+        "unique_answers": 3,
+        "majority_answer": "0",
+        "prior_accuracy": 0.5
+      },
+      "reachable_sinks": {
+        "n": 4,
+        "unique_answers": 4,
+        "majority_answer": "T-1, T-2, T-3",
+        "prior_accuracy": 0.25
+      },
+      "single_point_bottleneck": {
+        "n": 4,
+        "unique_answers": 3,
+        "majority_answer": "NONE",
+        "prior_accuracy": 0.5
+      },
+      "valve_isolation_min": {
+        "n": 4,
+        "unique_answers": 4,
+        "majority_answer": "V-05, V-07",
+        "prior_accuracy": 0.25
+      }
+    }
+  },
+  "by_model_condition": {
+    "google:gemini-3.5-flash-lite::C0": {
+      "n": 20,
+      "correct": 4,
+      "accuracy": 0.2,
+      "error_counts": {
+        "wrong": 9,
+        "correct": 4,
+        "planted_decoy": 7
+      },
+      "clean_finish_rate": 1.0,
+      "by_skill": {
+        "cross_contamination": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "fault_impact_flow": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "reachable_sinks": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "single_point_bottleneck": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "valve_isolation_min": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_tier": {
+        "1": {
+          "n": 8,
+          "correct": 1,
+          "accuracy": 0.125
+        },
+        "2": {
+          "n": 6,
+          "correct": 1,
+          "accuracy": 0.1667
+        },
+        "3": {
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.3333
+        }
+      }
+    },
+    "google:gemini-3.5-flash-lite::C1": {
+      "n": 25,
+      "correct": 9,
+      "accuracy": 0.36,
+      "error_counts": {
+        "wrong": 11,
+        "correct": 9,
+        "planted_decoy": 4,
+        "off_by_one": 1
+      },
+      "clean_finish_rate": 1.0,
+      "by_skill": {
+        "cross_contamination": {
+          "n": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        "fault_impact_flow": {
+          "n": 5,
+          "correct": 2,
+          "accuracy": 0.4
+        },
+        "reachable_sinks": {
+          "n": 5,
+          "correct": 1,
+          "accuracy": 0.2
+        },
+        "single_point_bottleneck": {
+          "n": 5,
+          "correct": 1,
+          "accuracy": 0.2
+        },
+        "valve_isolation_min": {
+          "n": 5,
+          "correct": 1,
+          "accuracy": 0.2
+        }
+      },
+      "by_tier": {
+        "1": {
+          "n": 10,
+          "correct": 6,
+          "accuracy": 0.6
+        },
+        "2": {
+          "n": 7,
+          "correct": 2,
+          "accuracy": 0.2857
+        },
+        "3": {
+          "n": 8,
+          "correct": 1,
+          "accuracy": 0.125
+        }
+      }
+    },
+    "google:gemini-3.5-flash-lite::C3": {
+      "n": 20,
+      "correct": 14,
+      "accuracy": 0.7,
+      "error_counts": {
+        "correct": 14,
+        "off_by_one": 2,
+        "wrong": 3,
+        "planted_decoy": 1
+      },
+      "clean_finish_rate": 0.95,
+      "by_skill": {
+        "cross_contamination": {
+          "n": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "fault_impact_flow": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "reachable_sinks": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "single_point_bottleneck": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "valve_isolation_min": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        }
+      },
+      "by_tier": {
+        "1": {
+          "n": 8,
+          "correct": 6,
+          "accuracy": 0.75
+        },
+        "2": {
+          "n": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "3": {
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.3333
+        }
+      }
+    },
+    "openrouter:nvidia/nemotron-3.5-super-vl:free::C0": {
+      "n": 20,
+      "correct": 7,
+      "accuracy": 0.35,
+      "error_counts": {
+        "wrong": 10,
+        "planted_decoy": 2,
+        "correct": 7,
+        "unparsed": 1
+      },
+      "clean_finish_rate": 1.0,
+      "by_skill": {
+        "cross_contamination": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "fault_impact_flow": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "reachable_sinks": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "single_point_bottleneck": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "valve_isolation_min": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_tier": {
+        "1": {
+          "n": 8,
+          "correct": 3,
+          "accuracy": 0.375
+        },
+        "2": {
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.3333
+        },
+        "3": {
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.3333
+        }
+      }
+    },
+    "openrouter:nvidia/nemotron-3.5-super-vl:free::C1": {
+      "n": 25,
+      "correct": 6,
+      "accuracy": 0.24,
+      "error_counts": {
+        "correct": 6,
+        "planted_decoy": 5,
+        "off_by_one": 2,
+        "wrong": 3,
+        "unparsed": 1,
+        "api_error": 8
+      },
+      "clean_finish_rate": 0.64,
+      "by_skill": {
+        "cross_contamination": {
+          "n": 5,
+          "correct": 2,
+          "accuracy": 0.4
+        },
+        "fault_impact_flow": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "reachable_sinks": {
+          "n": 5,
+          "correct": 2,
+          "accuracy": 0.4
+        },
+        "single_point_bottleneck": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "valve_isolation_min": {
+          "n": 5,
+          "correct": 2,
+          "accuracy": 0.4
+        }
+      },
+      "by_tier": {
+        "1": {
+          "n": 10,
+          "correct": 3,
+          "accuracy": 0.3
+        },
+        "2": {
+          "n": 7,
+          "correct": 1,
+          "accuracy": 0.1429
+        },
+        "3": {
+          "n": 8,
+          "correct": 2,
+          "accuracy": 0.25
+        }
+      }
+    },
+    "openrouter:nvidia/nemotron-3.5-super-vl:free::C3": {
+      "n": 8,
+      "correct": 0,
+      "accuracy": 0.0,
+      "error_counts": {
+        "api_error": 8
+      },
+      "clean_finish_rate": 0.0,
+      "by_skill": {
+        "cross_contamination": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "fault_impact_flow": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "reachable_sinks": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "valve_isolation_min": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_tier": {
+        "1": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "2": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "3": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  "causal_by_model": {
+    "google:gemini-3.5-flash-lite": {
+      "matched_c0_c1_n": 20,
+      "c0_blind_acc": 0.2,
+      "c1_visual_matched_c0_acc": 0.4,
+      "multimodal_gain": 0.2,
+      "matched_c1_c3_n": 20,
+      "c1_visual_matched_c3_acc": 0.4,
+      "c3_oracle_text_acc": 0.7,
+      "perception_gap_c3_minus_c1": 0.3,
+      "reasoning_gap_1_minus_c3": 0.3,
+      "twin_pairs_n": 10,
+      "twin_pair_accuracy": 0.1,
+      "twin_collapse_rate": 0.2,
+      "visual_sensitivity": 0.8,
+      "nuisance_pairs_n": 5,
+      "nuisance_flip_rate": 0.4,
+      "resolution_ablation": null
+    },
+    "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+      "matched_c0_c1_n": 20,
+      "c0_blind_acc": 0.35,
+      "c1_visual_matched_c0_acc": 0.2,
+      "multimodal_gain": -0.15,
+      "matched_c1_c3_n": 8,
+      "c1_visual_matched_c3_acc": 0.375,
+      "c3_oracle_text_acc": 0.0,
+      "perception_gap_c3_minus_c1": -0.375,
+      "reasoning_gap_1_minus_c3": 1.0,
+      "twin_pairs_n": 10,
+      "twin_pair_accuracy": 0.0,
+      "twin_collapse_rate": 0.5,
+      "visual_sensitivity": 0.2,
+      "nuisance_pairs_n": 5,
+      "nuisance_flip_rate": 0.2,
+      "resolution_ablation": null
+    }
+  }
+}

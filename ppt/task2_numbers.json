@@ -1,0 +1,172 @@
+{
+  "_note": "REAL numbers read from task2/piping_flow by ppt/fill_t2_numbers.py. Do not edit by hand.",
+  "status": {
+    "final_eval_complete": true,
+    "responses_done": {
+      "C0": 60,
+      "C1": 75,
+      "C3": 60
+    },
+    "tasks": 75
+  },
+  "dataset": {
+    "base": 30,
+    "twin": 30,
+    "nuisance": 15
+  },
+  "groups": {
+    "sampled": 31,
+    "gen_errors": 1,
+    "accepted": 30
+  },
+  "validity": {
+    "all_checks": 75,
+    "selftest_total": 150,
+    "selftest_caught": 150,
+    "clean_tasks": 25,
+    "rebuild_checked": 20,
+    "rebuild_identical": 20,
+    "pytest_passed": 16,
+    "pytest_secs": 156
+  },
+  "selftest_by_type": {
+    "flip_valve_fill": [
+      25,
+      25
+    ],
+    "erase_junction_dot": [
+      9,
+      9
+    ],
+    "flip_check_arrow": [
+      25,
+      25
+    ],
+    "cut_pipe": [
+      25,
+      25
+    ],
+    "swap_tags": [
+      25,
+      25
+    ],
+    "corrupt_flow_lpm": [
+      25,
+      25
+    ],
+    "add_fake_junction_dot": [
+      16,
+      16
+    ]
+  },
+  "skills": {
+    "reachable_sinks": {
+      "answer": "set of IDs",
+      "n": 17,
+      "prior": 21,
+      "c0": 21,
+      "c0_n": 14,
+      "c1": 41,
+      "c1_n": 17,
+      "c3": 79,
+      "c3_n": 14
+    },
+    "cross_contamination": {
+      "answer": "yes/no",
+      "n": 15,
+      "prior": 50,
+      "c0": 42,
+      "c0_n": 12,
+      "c1": 87,
+      "c1_n": 15,
+      "c3": 100,
+      "c3_n": 12
+    },
+    "valve_isolation_min": {
+      "answer": "set of IDs",
+      "n": 13,
+      "prior": 20,
+      "c0": 0,
+      "c0_n": 10,
+      "c1": 23,
+      "c1_n": 13,
+      "c3": 60,
+      "c3_n": 10
+    },
+    "fault_impact_flow": {
+      "answer": "integer",
+      "n": 14,
+      "prior": 25,
+      "c0": 25,
+      "c0_n": 12,
+      "c1": 36,
+      "c1_n": 14,
+      "c3": 42,
+      "c3_n": 12
+    },
+    "single_point_bottleneck": {
+      "answer": "choice",
+      "n": 16,
+      "prior": 50,
+      "c0": 25,
+      "c0_n": 12,
+      "c1": 38,
+      "c1_n": 16,
+      "c3": 50,
+      "c3_n": 12
+    }
+  },
+  "tiers": {
+    "c1": [
+      59,
+      40,
+      35
+    ],
+    "n": [
+      27,
+      25,
+      23
+    ]
+  },
+  "model": {
+    "name": "Gemini 3.5 Flash-Lite",
+    "short": "Gemini",
+    "id": "google:gemini-3.5-flash-lite",
+    "c0": 23,
+    "c1": 45,
+    "c3": 67,
+    "c0_all": 23,
+    "n_c0": 60,
+    "n_c1": 75,
+    "n_c3": 60,
+    "gain": 22,
+    "gap": 22,
+    "pair": 27,
+    "collapse": 20,
+    "flip": 67,
+    "pairs_n": 30,
+    "nuis_n": 15,
+    "sensitivity": 80
+  },
+  "prior": 33,
+  "errors": {
+    "off_by_one": 20,
+    "wrong": 46,
+    "planted_decoy": 29,
+    "near_miss": 5
+  },
+  "pilot_nemotron": {
+    "api_errors": 28,
+    "c1": 24,
+    "c1_clean": 64
+  },
+  "cost": {
+    "calls_final": 195,
+    "calls_planned": 195,
+    "spend_usd": 0
+  },
+  "product": {
+    "envs": 75,
+    "sft": 75
+  }
+}

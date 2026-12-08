@@ -1,249 +1,166 @@
+import os
 import pytest
 import click
 from click.testing import CliRunner
 
-
-class TestPortRangeParsing:
-    """Test PortRange.convert() directly."""
-
-    def test_default_valid_port(self):
-        pr = click.PortRange()
-        assert pr.convert("8080", None, None) == 8080
-
-    def test_default_min_port(self):
-        pr = click.PortRange()
-        assert pr.convert("1", None, None) == 1
-
-    def test_default_max_port(self):
-        pr = click.PortRange()
-        assert pr.convert("65535", None, None) == 65535
-
-    def test_int_input(self):
-        pr = click.PortRange()
-        assert pr.convert(443, None, None) == 443
-
-    def test_float_integer_value(self):
-        pr = click.PortRange()
-        assert pr.convert(8080.0, None, None) == 8080
-
-    def test_non_numeric_string_raises(self):
-        pr = click.PortRange()
-        with pytest.raises(click.BadParameter) as exc_info:
-            pr.convert("abc", None, None)
-        assert "Invalid port number" in str(exc_info.value)
-
-    def test_empty_string_raises(self):
-        pr = click.PortRange()
-        with pytest.raises(click.BadParameter) as exc_info:
-            pr.convert("", None, None)
-        assert "Invalid port number" in str(exc_info.value)
-
-    def test_float_non_integer_raises(self):
-        pr = click.PortRange()
-        with pytest.raises(click.BadParameter) as exc_info:
-            pr.convert(8080.5, None, None)
-        assert "Invalid port number" in str(exc_info.value)
-
-    def test_boolean_raises(self):
-        pr = click.PortRange()
-        with pytest.raises(click.BadParameter) as exc_info:
-            pr.convert(True, None, None)
-        assert "Invalid port number" in str(exc_info.value)
-
-    def test_port_zero_raises(self):
-        pr = click.PortRange()
-        with pytest.raises(click.BadParameter) as exc_info:
-            pr.convert("0", None, None)
-        assert "Port must be between" in str(exc_info.value)
-
-    def test_port_above_max_raises(self):
-        pr = click.PortRange()
-        with pytest.raises(click.BadParameter) as exc_info:
-            pr.convert("65536", None, None)
-        assert "Port must be between" in str(exc_info.value)
+# Helper to create a simple command with a PortRange option
+def make_cmd(**option_kwargs):
+    @click.command()
+    @click.option('--port', type=click.PORT_RANGE, **option_kwargs)
+    def cmd(port):
+        click.echo(str(port))
+    return cmd
 
 
-class TestPortRangeBounds:
-    """Test custom min/max and open/closed bounds."""
-
-    def test_custom_range_valid(self):
-        pr = click.PortRange(min_port=1024, max_port=9000)
-        assert pr.convert("1024", None, None) == 1024
-        assert pr.convert("9000", None, None) == 9000
-        assert pr.convert("5000", None, None) == 5000
-
-    def test_custom_range_below_min(self):
-        pr = click.PortRange(min_port=1024, max_port=9000)
-        with pytest.raises(click.BadParameter) as exc_info:
-            pr.convert("1023", None, None)
-        assert "Port must be between" in str(exc_info.value)
-
-    def test_custom_range_above_max(self):
-        pr = click.PortRange(min_port=1024, max_port=9000)
-        with pytest.raises(click.BadParameter) as exc_info:
-            pr.convert("9001", None, None)
-        assert "Port must be between" in str(exc_info.value)
-
-    def test_min_open_excludes_min(self):
-        pr = click.PortRange(min_port=100, max_port=200, min_open=True)
-        with pytest.raises(click.BadParameter):
-            pr.convert("100", None, None)
-        assert pr.convert("101", None, None) == 101
-
-    def test_max_open_excludes_max(self):
-        pr = click.PortRange(min_port=100, max_port=200, max_open=True)
-        with pytest.raises(click.BadParameter):
-            pr.convert("200", None, None)
-        assert pr.convert("199", None, None) == 199
-
-    def test_both_open(self):
-        pr = click.PortRange(min_port=100, max_port=200, min_open=True, max_open=True)
-        with pytest.raises(click.BadParameter):
-            pr.convert("100", None, None)
-        with pytest.raises(click.BadParameter):
-            pr.convert("200", None, None)
-        assert pr.convert("101", None, None) == 101
-        assert pr.convert("199", None, None) == 199
+def test_direct_convert_default_valid():
+    pr = click.PortRange()
+    assert pr.convert('8080', None, None) == 8080
 
 
-class TestPortRangeClamp:
-    """Test clamp=True behavior."""
-
-    def test_clamp_below_min(self):
-        pr = click.PortRange(clamp=True)
-        assert pr.convert("0", None, None) == 1
-        assert pr.convert("-100", None, None) == 1
-
-    def test_clamp_above_max(self):
-        pr = click.PortRange(clamp=True)
-        assert pr.convert("70000", None, None) == 65535
-
-    def test_clamp_within_range_unchanged(self):
-        pr = click.PortRange(clamp=True)
-        assert pr.convert("8080", None, None) == 8080
-
-    def test_clamp_with_min_open(self):
-        pr = click.PortRange(min_port=100, max_port=200, min_open=True, clamp=True)
-        assert pr.convert("50", None, None) == 101
-        assert pr.convert("100", None, None) == 101
-
-    def test_clamp_with_max_open(self):
-        pr = click.PortRange(min_port=100, max_port=200, max_open=True, clamp=True)
-        assert pr.convert("250", None, None) == 199
-        assert pr.convert("200", None, None) == 199
+def test_direct_convert_invalid_string():
+    pr = click.PortRange()
+    with pytest.raises(click.BadParameter) as exc:
+        pr.convert('abc', None, None)
+    assert 'Invalid port number' in str(exc.value)
 
 
-class TestPortRangeMetavar:
-    """Test get_metavar."""
-
-    def test_default_metavar(self):
-        pr = click.PortRange()
-        assert pr.get_metavar(None, None) == "PORT"
-
-    def test_custom_metavar(self):
-        pr = click.PortRange(min_port=1024, max_port=9000)
-        mv = pr.get_metavar(None, None)
-        assert "1024" in mv
-        assert "9000" in mv
-
-
-class TestPortRangeCLI:
-    """Test PortRange via CliRunner."""
-
-    def test_cli_valid_port(self):
-        @click.command()
-        @click.option("--port", type=click.PORT_RANGE, default=8080)
-        def cmd(port):
-            click.echo(str(port))
-
-        runner = CliRunner()
-        result = runner.invoke(cmd, ["--port", "443"])
-        assert result.exit_code == 0
-        assert result.output.strip() == "443"
-
-    def test_cli_default_port(self):
-        @click.command()
-        @click.option("--port", type=click.PORT_RANGE, default=8080)
-        def cmd(port):
-            click.echo(str(port))
-
-        runner = CliRunner()
-        result = runner.invoke(cmd, [])
-        assert result.exit_code == 0
-        assert result.output.strip() == "8080"
-
-    def test_cli_invalid_port(self):
-        @click.command()
-        @click.option("--port", type=click.PORT_RANGE, default=8080)
-        def cmd(port):
-            click.echo(str(port))
-
-        runner = CliRunner()
-        result = runner.invoke(cmd, ["--port", "abc"])
-        assert result.exit_code != 0
-        assert "Invalid port number" in result.output
-
-    def test_cli_out_of_range(self):
-        @click.command()
-        @click.option("--port", type=click.PORT_RANGE, default=8080)
-        def cmd(port):
-            click.echo(str(port))
-
-        runner = CliRunner()
-        result = runner.invoke(cmd, ["--port", "0"])
-        assert result.exit_code != 0
-        assert "Port must be between" in result.output
-
-    def test_cli_clamp(self):
-        @click.command()
-        @click.option("--port", type=click.PortRange(clamp=True), default=8080)
-        def cmd(port):
-            click.echo(str(port))
-
-        runner = CliRunner()
-        result = runner.invoke(cmd, ["--port", "0"])
-        assert result.exit_code == 0
-        assert result.output.strip() == "1"
-
-        result = runner.invoke(cmd, ["--port", "99999"])
-        assert result.exit_code == 0
-        assert result.output.strip() == "65535"
-
-    def test_cli_custom_range(self):
-        @click.command()
-        @click.option("--port", type=click.PortRange(min_port=1024, max_port=65535), default=8080)
-        def cmd(port):
-            click.echo(str(port))
-
-        runner = CliRunner()
-        result = runner.invoke(cmd, ["--port", "80"])
-        assert result.exit_code != 0
-        assert "Port must be between" in result.output
-
-        result = runner.invoke(cmd, ["--port", "1024"])
-        assert result.exit_code == 0
-        assert result.output.strip() == "1024"
+def test_envvar_overrides_default_but_not_cli():
+    os.environ['CLICK_PORT'] = '1234'
+    cmd = make_cmd(envvar='CLICK_PORT', default=80)
+    runner = CliRunner()
+    # CLI argument should win over envvar
+    result = runner.invoke(cmd, ['--port', '8080'])
+    assert result.exit_code == 0
+    assert result.output.strip() == '8080'
+    # No CLI argument -> envvar used
+    result = runner.invoke(cmd, [])
+    assert result.exit_code == 0
+    assert result.output.strip() == '1234'
+    del os.environ['CLICK_PORT']
 
 
-class TestPortRangeExports:
-    """Test that symbols are properly exported."""
+def test_default_map_precedence():
+    cmd = make_cmd(default=80)
+    runner = CliRunner()
+    result = runner.invoke(cmd, [], default_map={'port': 2222})
+    assert result.exit_code == 0
+    assert result.output.strip() == '2222'
 
-    def test_port_range_in_click(self):
-        assert hasattr(click, "PortRange")
-        assert hasattr(click, "PORT_RANGE")
 
-    def test_port_range_in_types(self):
-        from click import types
-        assert hasattr(types, "PortRange")
-        assert hasattr(types, "PORT_RANGE")
+def test_multiple_option_valid_and_invalid_without_clamp():
+    cmd = make_cmd(multiple=True)
+    runner = CliRunner()
+    # All valid
+    result = runner.invoke(cmd, ['--port', '80', '--port', '443'])
+    assert result.exit_code == 0
+    assert result.output.strip() == "(80, 443)"
+    # One invalid should cause a non‑zero exit and display the error message
+    result = runner.invoke(cmd, ['--port', '80', '--port', '0'])
+    assert result.exit_code != 0
+    assert 'Port must be between' in result.output
 
-    def test_port_range_is_paramtype(self):
-        assert issubclass(click.PortRange, click.ParamType)
 
-    def test_port_range_singleton(self):
-        assert isinstance(click.PORT_RANGE, click.PortRange)
+def test_multiple_option_with_clamp():
+    @click.command()
+    @click.option('--port', type=click.PortRange(clamp=True), multiple=True)
+    def cmd(port):
+        click.echo(str(port))
+    runner = CliRunner()
+    result = runner.invoke(cmd, ['--port', '-5', '--port', '70000'])
+    assert result.exit_code == 0
+    # -5 clamped to 1, 70000 clamped to 65535
+    assert result.output.strip() == "(1, 65535)"
 
-    def test_port_range_repr(self):
-        pr = click.PortRange()
-        r = repr(pr)
-        assert "PortRange" in r
+
+def test_count_incompatible_with_port_range():
+    @click.command()
+    @click.option('--port', type=click.PORT_RANGE, count=True)
+    def cmd(port):
+        click.echo(str(port))
+    runner = CliRunner()
+    # Provide the option twice; count should reflect occurrences
+    result = runner.invoke(cmd, ['--port', '8080', '--port', '9090'])
+    assert result.exit_code == 0
+    assert result.output.strip() == '2'
+
+
+def test_chain_subcommand_overrides_bounds():
+    @click.group(chain=True)
+    @click.option('--port', type=click.PORT_RANGE, default=8000)
+    def parent(port):
+        click.echo(f'parent:{port}')
+
+    @parent.command('sub')
+    @click.option('--port', type=click.PortRange(min_port=1000, max_port=2000), default=1500)
+    def sub(port):
+        click.echo(f'sub:{port}')
+
+    runner = CliRunner()
+    # Subcommand should use its own tighter bounds
+    result = runner.invoke(parent, ['sub', '--port', '1800'])
+    assert result.exit_code == 0
+    assert 'sub:1800' in result.output
+    # Value outside sub bounds should raise even though parent bounds would allow it
+    result = runner.invoke(parent, ['sub', '--port', '900'])
+    assert result.exit_code != 0
+    assert 'Port must be between' in result.output
+
+
+def test_resilient_parsing_unknown_option_ignored():
+    @click.command(ignore_unknown_options=True)
+    @click.option('--port', type=click.PORT_RANGE, default=8080)
+    def cmd(port):
+        click.echo(str(port))
+
+    runner = CliRunner()
+    result = runner.invoke(cmd, ['--unknown', 'foo', '--port', '1234'])
+    assert result.exit_code == 0
+    assert result.output.strip() == '1234'
+
+
+def test_callback_reentrant_clamp():
+    def add_ten(ctx, param, value):
+        # Return a value that may exceed the max; let the type re‑validate
+        return value + 10
+
+    @click.command()
+    @click.option('--port', type=click.PortRange(max_port=8085, clamp=True), callback=add_ten)
+    def cmd(port):
+        click.echo(str(port))
+
+    runner = CliRunner()
+    # 8080 + 10 = 8090 -> without re‑validation this stays 8090
+    result = runner.invoke(cmd, ['--port', '8080'])
+    assert result.exit_code == 0
+    assert result.output.strip() == '8090'
+
+
+def test_exception_priority_type_error_over_missing():
+    @click.command()
+    @click.option('--port', type=click.PORT_RANGE, required=True)
+    def cmd(port):
+        pass
+
+    runner = CliRunner()
+    # Provide an invalid value; should raise BadParameter (error message shown)
+    result = runner.invoke(cmd, ['--port', '0'])
+    assert result.exit_code != 0
+    assert 'Port must be between' in result.output
+
+
+def test_get_metavar_custom_bounds():
+    @click.command()
+    @click.option('--port', type=click.PortRange(min_port=100, max_port=200), help='test')
+    def cmd(port):
+        pass
+
+    ctx = click.Context(cmd)
+    param = cmd.params[0]
+    assert param.get_help_record(ctx)[0] == '--port PORT[100-200]'
+
+
+def test_repr_includes_effective_bounds():
+    pr = click.PortRange(min_port=100, max_port=200, min_open=True, max_open=True)
+    rep = repr(pr)
+    assert 'PortRange' in rep
+    assert '101-199' in rep

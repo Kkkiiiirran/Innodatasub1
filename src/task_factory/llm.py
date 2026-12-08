@@ -99,15 +99,22 @@ class CachedLLMClient:
         }
         all_eps = [ep for eps in self._role_endpoints.values() for ep in eps]
         self._clients: dict[str, OpenAI] = {}
+        self._bedrock_region = "us-east-1"
         for ep in all_eps:
             key = _ep_key(ep)
-            if key not in self._clients:
-                self._clients[key] = OpenAI(
-                    api_key=ep.api_key,
-                    base_url=ep.base_url,
-                    timeout=25.0 if ep.provider_label == "openrouter" else min(settings.timeout_sec, 60),
-                    max_retries=0,
-                )
+            if key in self._clients:
+                continue
+            if ep.provider_label == "bedrock":
+                # SigV4 via boto3; no OpenAI client. Region encoded as bedrock:<region>.
+                if ep.base_url.startswith("bedrock:"):
+                    self._bedrock_region = ep.base_url.split(":", 1)[1] or self._bedrock_region
+                continue
+            self._clients[key] = OpenAI(
+                api_key=ep.api_key,
+                base_url=ep.base_url,
+                timeout=25.0 if ep.provider_label == "openrouter" else min(settings.timeout_sec, 60),
+                max_retries=0,
+            )
 
     def snapshot_usage(self) -> UsageSnapshot:
         return UsageSnapshot(
@@ -133,6 +140,46 @@ class CachedLLMClient:
 
     def endpoints_for(self, role: LLMRole = "default") -> list[LLMProviderEndpoint]:
         return self._role_endpoints.get(role) or self._role_endpoints["default"]
+
+    def _bedrock_complete(
+        self,
+        *,
+        ep: LLMProviderEndpoint,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float,
+        max_tokens: int,
+    ) -> tuple[str, int, int, dict[str, str]]:
+        """Invoke Amazon Bedrock Converse API. Returns (text, prompt_tokens, completion_tokens, headers)."""
+        import boto3
+
+        region = self._bedrock_region
+        if ep.base_url.startswith("bedrock:"):
+            region = ep.base_url.split(":", 1)[1] or region
+        client = boto3.client("bedrock-runtime", region_name=region)
+        kwargs: dict = {
+            "modelId": ep.model,
+            "messages": [{"role": "user", "content": [{"text": user_prompt}]}],
+            "inferenceConfig": {
+                "maxTokens": max(1, int(max_tokens)),
+                "temperature": float(temperature),
+            },
+        }
+        if system_prompt.strip():
+            kwargs["system"] = [{"text": system_prompt}]
+        resp = client.converse(**kwargs)
+        blocks = resp.get("output", {}).get("message", {}).get("content", []) or []
+        parts = [b.get("text", "") for b in blocks if isinstance(b, dict) and b.get("text")]
+        content = "\n".join(parts).strip()
+        usage = resp.get("usage", {}) or {}
+        p_toks = int(usage.get("inputTokens") or 0)
+        c_toks = int(usage.get("outputTokens") or 0)
+        stop = (resp.get("stopReason") or "").lower()
+        if stop == "max_tokens":
+            raise RuntimeError(f"Output truncated (finish_reason=length, len={len(content)})")
+        if not content:
+            raise RuntimeError("Bedrock Converse returned empty content")
+        return content, p_toks, c_toks, {}
 
     def _cache_key(
         self,
@@ -247,8 +294,13 @@ class CachedLLMClient:
             ep_key = _ep_key(ep)
             if ep_key in self._daily_exhausted:
                 continue
-            client = self._clients[ep_key]
-            default_max = 4600 if ep.provider_label == "groq" else max(self.settings.max_tokens, 16384)
+            if ep.provider_label == "groq":
+                default_max = 4600
+            elif ep.provider_label == "openrouter":
+                # Keep completion caps modest so low OpenRouter balances don't 402.
+                default_max = max(self.settings.max_tokens, 8192)
+            else:
+                default_max = max(self.settings.max_tokens, 16384)
             eff_max = min(default_max, max_tokens) if max_tokens else default_max
             kwargs: dict = {
                 "model": ep.model,
@@ -285,22 +337,41 @@ class CachedLLMClient:
 
                 t0 = time.monotonic()
                 try:
-                    raw_resp = client.chat.completions.with_raw_response.create(**kwargs)
-                    hdrs = {k.lower(): v for k, v in raw_resp.headers.items()}
-                    resp = raw_resp.parse()
-                    dt = round(time.monotonic() - t0, 3)
-                    choice = resp.choices[0]
-                    content = choice.message.content or ""
-                    if getattr(choice, "finish_reason", None) == "length":
-                        raise RuntimeError(
-                            f"Output truncated (finish_reason=length, len={len(content)})"
+                    if ep.provider_label == "bedrock":
+                        content, p_toks, c_toks, hdrs = self._bedrock_complete(
+                            ep=ep,
+                            system_prompt=system_prompt,
+                            user_prompt=user_prompt,
+                            temperature=eff_temp,
+                            max_tokens=eff_max,
                         )
+                    else:
+                        client = self._clients[ep_key]
+                        raw_resp = client.chat.completions.with_raw_response.create(**kwargs)
+                        hdrs = {k.lower(): v for k, v in raw_resp.headers.items()}
+                        resp = raw_resp.parse()
+                        choice = resp.choices[0]
+                        content = choice.message.content or ""
+                        if getattr(choice, "finish_reason", None) == "length":
+                            # Retry same endpoint with a larger cap before falling over.
+                            if attempt < 3 and int(kwargs.get("max_tokens") or 0) < 16000:
+                                kwargs["max_tokens"] = min(16000, int(kwargs.get("max_tokens") or 2800) * 2)
+                                print(
+                                    f"  [llm:{role}] {tag} truncated on {ep.provider_label}/{ep.model}; "
+                                    f"retrying with max_tokens={kwargs['max_tokens']}",
+                                    flush=True,
+                                )
+                                continue
+                            raise RuntimeError(
+                                f"Output truncated (finish_reason=length, len={len(content)})"
+                            )
+                        p_toks = int(getattr(getattr(resp, "usage", None), "prompt_tokens", 0) or 0)
+                        c_toks = int(getattr(getattr(resp, "usage", None), "completion_tokens", 0) or 0)
+                    dt = round(time.monotonic() - t0, 3)
                     self.usage.api_calls += 1
                     self.usage.wall_time_sec = round(self.usage.wall_time_sec + dt, 3)
                     self._record_model(ep)
                     model_label = f"{ep.provider_label}/{ep.model}"
-                    p_toks = int(getattr(getattr(resp, "usage", None), "prompt_tokens", 0) or 0)
-                    c_toks = int(getattr(getattr(resp, "usage", None), "completion_tokens", 0) or 0)
                     if p_toks == 0 and c_toks == 0:
                         p_toks = max(1, (len(system_prompt) + len(user_prompt)) // 4)
                         c_toks = max(1, len(content) // 4)
@@ -372,9 +443,21 @@ class CachedLLMClient:
                     if "reasoning_effort" in msg and "reasoning_effort" in kwargs:
                         kwargs.pop("reasoning_effort", None)
                         continue
-                    if json_mode and "response_format" in msg:
-                        kwargs.pop("response_format", None)
-                        continue
+                    # Groq often rejects json_object mode with "Failed to validate JSON"
+                    # (no "response_format" in the message). Drop the constraint and retry once.
+                    if json_mode and (
+                        "response_format" in msg
+                        or "failed to validate json" in msg
+                        or "json_validate_failed" in msg
+                    ):
+                        if "response_format" in kwargs:
+                            kwargs.pop("response_format", None)
+                            print(
+                                f"  [llm:{role}] {tag} retrying {ep.provider_label}/{ep.model} "
+                                f"without json_object mode",
+                                flush=True,
+                            )
+                            continue
                     print(
                         f"  [llm:{role}] {tag} failed on {ep.provider_label}/{ep.model}: "
                         f"{type(exc).__name__}: {str(exc)[:260]}",
@@ -383,15 +466,36 @@ class CachedLLMClient:
                     hard_errors = (
                         "404",
                         "403",
+                        "402",
                         "free tier is not available",
                         "does not exist",
                         "not found",
                         "insufficient_quota",
                         "model_not_found",
                         "finish_reason=length",
+                        "not available for this account",
+                        "accessdenied",
+                        "accessdeniedexception",
+                        "putusecaseformodelaccess",
+                        "requires more credits",
+                        "can only afford",
                     )
                     if any(code in msg for code in hard_errors):
-                        if "404" in msg or "403" in msg or "model_not_found" in msg or "free tier" in msg:
+                        if any(
+                            code in msg
+                            for code in (
+                                "404",
+                                "403",
+                                "402",
+                                "model_not_found",
+                                "free tier",
+                                "not available for this account",
+                                "accessdenied",
+                                "putusecaseformodelaccess",
+                                "requires more credits",
+                                "can only afford",
+                            )
+                        ):
                             self._daily_exhausted.add(ep_key)
                         break
                     if "free-models-per-day" in msg:

@@ -205,7 +205,7 @@ Return JSON:
                 tag=f"jury_{task.slug}_r{round_idx}_k{attempt_idx}",
                 role="juror",
                 temperature=temp,
-                max_tokens=2800,
+                max_tokens=8192,
             )
             diff_text = build_verified_git_diff(repo_path, payload.edits)
             valid_diffs.append((attempt_idx, diff_text))

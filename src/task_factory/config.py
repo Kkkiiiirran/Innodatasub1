@@ -79,20 +79,41 @@ EQUIV_PRICE_PER_1M: dict[str, tuple[float, float]] = {
     "nvidia/nemotron-3-ultra-550b-a55b:free": (0.30, 0.90),
     "llama-3.3-70b-versatile": (0.59, 0.79),
     "gpt-4o-mini": (0.15, 0.60),
+    # Bedrock / OpenRouter Claude 5.5 (global on-demand-ish)
+    "anthropic.claude-haiku-5-5": (0.10, 0.50),
+    "anthropic.claude-sonnet-5-5": (2.00, 10.00),
+    "anthropic.claude-opus-5-5": (4.00, 20.00),
+    "us.anthropic.claude-haiku-5-5": (0.10, 0.50),
+    "us.anthropic.claude-sonnet-5-5": (2.00, 10.00),
+    "us.anthropic.claude-opus-5-5": (4.00, 20.00),
+    "anthropic/claude-haiku-5.5": (0.10, 0.50),
+    "anthropic/claude-sonnet-5.5": (2.00, 10.00),
+    "anthropic/claude-opus-5.5": (4.00, 20.00),
+    "amazon.nova-lite-v1:0": (0.06, 0.24),
+    "amazon.nova-pro-v1:0": (0.80, 3.20),
+    "us.amazon.nova-lite-v1:0": (0.06, 0.24),
+    "us.amazon.nova-pro-v1:0": (0.80, 3.20),
 }
 
 
 def estimate_model_cost(model_label: str, prompt_tokens: int, completion_tokens: int) -> tuple[float, float]:
     """Return (actual_cost_usd, equiv_cost_usd). Free-tier providers record $0.0 actual spend."""
     lower = model_label.lower()
-    bare = model_label.split("/", 1)[1] if model_label.startswith(("groq/", "google-gemini/", "openrouter/", "openai/")) else model_label
-    in_rate, out_rate = EQUIV_PRICE_PER_1M.get(bare, (0.20, 0.60))
+    bare = model_label
+    for prefix in ("groq/", "google-gemini/", "openrouter/", "openai/", "bedrock/"):
+        if lower.startswith(prefix):
+            bare = model_label.split("/", 1)[1]
+            break
+    in_rate, out_rate = EQUIV_PRICE_PER_1M.get(bare, EQUIV_PRICE_PER_1M.get(bare.lower(), (0.20, 0.60)))
     equiv = (prompt_tokens * in_rate + completion_tokens * out_rate) / 1_000_000.0
+    paid_provider = lower.startswith(("bedrock/", "openai/", "openrouter/")) and ":free" not in lower
     is_free = (
-        lower.startswith(("groq/", "google-gemini/", "ollama/"))
-        or ":free" in lower
-        or os.getenv("FACTORY_FREE_TIER", "1").strip() == "1"
-        and not lower.startswith("openai/")
+        not paid_provider
+        and (
+            lower.startswith(("groq/", "google-gemini/", "ollama/"))
+            or ":free" in lower
+            or os.getenv("FACTORY_FREE_TIER", "1").strip() == "1"
+        )
     )
     actual = 0.0 if is_free else equiv
     return round(actual, 6), round(equiv, 6)
@@ -117,7 +138,9 @@ class LLMSettings(BaseModel):
     @classmethod
     def from_env(cls, env_file: Path | None = None) -> "LLMSettings":
         if env_file and env_file.exists():
-            load_dotenv(env_file, override=False)
+            # Explicit --env-file / Path(".env") must win over stale process env
+            # (e.g. a previous FACTORY_JURY_MODEL left in the shell).
+            load_dotenv(env_file, override=True)
         else:
             load_dotenv(override=False)
 
@@ -233,6 +256,32 @@ class LLMSettings(BaseModel):
                     )
                 )
 
+        # Amazon Bedrock (SigV4 via boto3; api_key holds access key id for identity only).
+        aws_key = _get_ci("AWS_ACCESS_KEY_ID")
+        aws_secret = _get_ci("AWS_SECRET_ACCESS_KEY")
+        aws_region = _get_ci("AWS_DEFAULT_REGION") or _get_ci("AWS_REGION") or "us-east-1"
+        if aws_key and aws_secret:
+            bedrock_jury = (
+                _get_ci("BEDROCK_JURY_MODEL")
+                or _get_ci("BEDROCK_MODEL_ID")
+                or "us.anthropic.claude-haiku-5-5"
+            )
+            bedrock_gen = _get_ci("BEDROCK_GEN_MODEL") or "us.anthropic.claude-sonnet-5-5"
+            for mid in (bedrock_jury, bedrock_gen):
+                discovered.append(
+                    LLMProviderEndpoint(
+                        provider_label="bedrock",
+                        base_url=f"bedrock:{aws_region}",
+                        api_key=aws_key,
+                        model=mid,
+                        key_id="AWS",
+                    )
+                )
+            # Keep secret available to the Bedrock client via env (boto3 default chain).
+            os.environ.setdefault("AWS_ACCESS_KEY_ID", aws_key)
+            os.environ.setdefault("AWS_SECRET_ACCESS_KEY", aws_secret)
+            os.environ.setdefault("AWS_DEFAULT_REGION", aws_region)
+
         def _match_or_build(pref: str, pool: list[LLMProviderEndpoint]) -> list[LLMProviderEndpoint]:
             if not pref:
                 return []
@@ -302,16 +351,33 @@ class LLMSettings(BaseModel):
                 by_label.setdefault(f"{ep.provider_label}/{ep.model}", []).append(ep)
 
             gen_eps = _match_or_build(gen_pref, all_eps)
-            for lbl in gen_order:
-                gen_eps.extend(by_label.get(lbl, []))
-            gen_eps.extend(all_eps)
+            if gen_pref and gen_eps:
+                primary_prov = gen_eps[0].provider_label
+                for ep in all_eps:
+                    if ep.provider_label == primary_prov:
+                        gen_eps.append(ep)
+                # Cheap same-catalog fallbacks only after preferred provider exhausts.
+                for lbl in gen_order:
+                    gen_eps.extend(by_label.get(lbl, []))
+            else:
+                for lbl in gen_order:
+                    gen_eps.extend(by_label.get(lbl, []))
+                gen_eps.extend(all_eps)
             gen_eps = _dedupe_eps(gen_eps)
 
             jury_eps = _match_or_build(jury_pref, all_eps)
-            for lbl in jury_order:
-                jury_eps.extend(by_label.get(lbl, []))
-            if not jury_eps:
-                jury_eps = list(all_eps)
+            # When an explicit juror is configured, keep it primary and only allow
+            # same-provider backups (avoid free-tier Groq contaminating Haiku scores).
+            if jury_pref and jury_eps:
+                primary_prov = jury_eps[0].provider_label
+                for ep in all_eps:
+                    if ep.provider_label == primary_prov:
+                        jury_eps.append(ep)
+            else:
+                for lbl in jury_order:
+                    jury_eps.extend(by_label.get(lbl, []))
+                if not jury_eps:
+                    jury_eps = list(all_eps)
             jury_eps = _dedupe_eps(jury_eps)
             return gen_eps, jury_eps
 

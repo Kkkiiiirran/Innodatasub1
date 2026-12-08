@@ -1,32 +1,26 @@
 diff --git a/src/click/__init__.py b/src/click/__init__.py
-index a34ab02..908a423 100644
+index a34ab02..fd0eca5 100644
 --- a/src/click/__init__.py
 +++ b/src/click/__init__.py
-@@ -67,6 +67,8 @@ from .types import STRING as STRING
- from .types import Tuple as Tuple
+@@ -68,6 +68,8 @@ from .types import Tuple as Tuple
  from .types import UNPROCESSED as UNPROCESSED
  from .types import UUID as UUID
+ from .utils import echo as echo
 +from .types import PortRange as PortRange
 +from .types import PORT_RANGE as PORT_RANGE
- from .utils import echo as echo
  from .utils import format_filename as format_filename
  from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
 diff --git a/src/click/types.py b/src/click/types.py
-index b6e98a9..713f887 100644
+index b6e98a9..5a1cad3 100644
 --- a/src/click/types.py
 +++ b/src/click/types.py
-@@ -1420,6 +1420,95 @@ INT: t.Final[IntParamType] = IntParamType()
+@@ -1426,6 +1426,87 @@ FLOAT: t.Final[FloatParamType] = FloatParamType()
+ #: also be selected by using ``bool`` as a type.
+ BOOL: t.Final[BoolParamType] = BoolParamType()
  
- #: A floating point value parameter.  This can also be selected by using
- #: ``float`` as type.
 +class PortRange(ParamType[int]):
-+    """Validate and convert TCP/UDP port numbers.
-+
-+    The default range is 1-65535 inclusive. ``min_open`` and ``max_open``
-+    make the lower or upper bound exclusive, respectively. If ``clamp``
-+    is ``True`` values outside the effective range are clamped to the nearest
-+    bound instead of raising an error.
-+    """
++    """Validate TCP/UDP port numbers."""
 +
 +    name = "port"
 +
@@ -44,56 +38,53 @@ index b6e98a9..713f887 100644
 +        self.max_open = max_open
 +        self.clamp = clamp
 +
-+    def _effective_min(self) -> int:
-+        return self.min_port + (1 if self.min_open else 0)
++    def _effective_bounds(self) -> tuple[int, int]:
++        effective_min = self.min_port + (1 if self.min_open else 0)
++        effective_max = self.max_port - (1 if self.max_open else 0)
++        return effective_min, effective_max
 +
-+    def _effective_max(self) -> int:
-+        return self.max_port - (1 if self.max_open else 0)
++    def convert(self, value: t.Any, param: "Parameter | None", ctx: "Context | None") -> int | None:
++        if value is None:
++            return None
 +
-+    def convert(
-+        self,
-+        value: t.Any,
-+        param: t.Optional["Parameter"],
-+        ctx: t.Optional[Context],
-+    ) -> int:
-+        # Reject booleans explicitly – they are subclasses of int.
++        # Reject booleans explicitly
 +        if isinstance(value, bool):
-+            self.fail(f"Invalid port number: {value}", param, ctx)
++            raise BadParameter("Invalid port number")
 +
-+        # Try to coerce to an integer.
-+        try:
-+            if isinstance(value, int):
-+                port = value
-+            elif isinstance(value, float):
-+                if value.is_integer():
-+                    port = int(value)
-+                else:
-+                    raise ValueError
-+            else:
-+                # Handles strings and other objects that can be cast to int.
-+                port = int(str(value))
-+        except Exception:
-+            self.fail(f"Invalid port number: {value}", param, ctx)
++        # Convert from string
++        if isinstance(value, str):
++            try:
++                value_int = int(value, 0)
++            except Exception:
++                raise BadParameter("Invalid port number")
++        elif isinstance(value, int):
++            value_int = value
++        elif isinstance(value, float):
++            if not value.is_integer():
++                raise BadParameter("Invalid port number")
++            value_int = int(value)
++        else:
++            try:
++                value_int = int(value)  # type: ignore[arg-type]
++            except Exception:
++                raise BadParameter("Invalid port number")
 +
-+        eff_min = self._effective_min()
-+        eff_max = self._effective_max()
++        effective_min, effective_max = self._effective_bounds()
 +
 +        if self.clamp:
-+            if port < eff_min:
-+                return eff_min
-+            if port > eff_max:
-+                return eff_max
-+            return port
++            if value_int < effective_min:
++                return effective_min
++            if value_int > effective_max:
++                return effective_max
++            return value_int
 +
-+        if not (eff_min <= port <= eff_max):
-+            self.fail(f"Port must be between {eff_min} and {eff_max}", param, ctx)
-+        return port
++        if not (effective_min <= value_int <= effective_max):
++            raise BadParameter(f"Port must be between {effective_min} and {effective_max}")
 +
-+    def get_metavar(
-+        self,
-+        param: t.Optional["Parameter"],
-+        ctx: t.Optional[Context],
-+    ) -> str:
++        return value_int
++
++    def get_metavar(self, param: "Parameter | None", ctx: "Context | None") -> str:
++        effective_min, effective_max = self._effective_bounds()
 +        if (
 +            self.min_port == 1
 +            and self.max_port == 65535
@@ -101,13 +92,13 @@ index b6e98a9..713f887 100644
 +            and not self.max_open
 +        ):
 +            return "PORT"
-+        return f"PORT[{self.min_port}-{self.max_port}]"
++        return f"PORT[{effective_min}-{effective_max}]"
 +
 +    def __repr__(self) -> str:
-+        return f"<PortRange {self.min_port}-{self.max_port}>"
++        effective_min, effective_max = self._effective_bounds()
++        return f"<PortRange {effective_min}-{effective_max}>"
 +
-+# Module‑level singleton with default parameters.
++# Default instance
 +PORT_RANGE: PortRange = PortRange()
- FLOAT: t.Final[FloatParamType] = FloatParamType()
- 
- #: A boolean parameter.  This is the default for boolean flags.  This can
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()

@@ -9,6 +9,7 @@ description = "Automated Track 1 Coding Task Factory emitting Harbor v0.25.x ben
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "boto3>=1.34.0",
     "harbor==0.25.*",
     "openai>=1.0.0",
     "pydantic>=2.0.0",

@@ -1,0 +1,380 @@
+{
+  "meta": {
+    "repository": "https://github.com/pallets/click",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "license": "BSD-3-Clause",
+    "seed": 1,
+    "generator_model": "groq/openai/gpt-oss-120b",
+    "juror_model": "groq/openai/gpt-oss-20b",
+    "models_used": [
+      "groq/openai/gpt-oss-120b",
+      "groq/qwen/qwen3.8-27b",
+      "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "google-gemini/gemini-3-flash-preview"
+    ],
+    "api_calls": 64,
+    "est_cost_usd": 0.0,
+    "equiv_cost_usd": 0.00639,
+    "pass_to_pass_baseline_count": 2434,
+    "team": "Harbor Proof",
+    "author": "Kiranpreet Kaur",
+    "track": "Track 1 \u00b7 Coding Task Factory",
+    "hackathon": "Innodata AI Hackathon"
+  },
+  "summary": {
+    "total_tasks": 5,
+    "harbor_validated_count": 5,
+    "first_pass_yield": 0.0,
+    "fairness_passed_count": 0,
+    "average_p2p_slice_count": 2434.0,
+    "average_mutation_kill_rate": 0.9333,
+    "mean_jury_solve_rate": 0.6667,
+    "hard_tasks_count": 0,
+    "orthogonality_matrix_clean": true,
+    "diversity_max_similarity": 0.0513,
+    "diversity_mean_similarity": 0.026,
+    "total_est_cost_usd": 0.0,
+    "total_equiv_cost_usd": 0.00639,
+    "total_wall_time_sec": 53.78
+  },
+  "tasks": [
+    {
+      "slug": "click-port-range-type",
+      "title": "Add PortRange ParamType for validating TCP/UDP port numbers",
+      "archetype": "ParamType Parsing and Validation",
+      "symbols": [
+        "PortRange",
+        "PORT_RANGE"
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "fail_to_pass_count": 35,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation_kill_rate": 1.0,
+      "mutants_killed": 6,
+      "mutants_total": 6,
+      "survivors": [],
+      "jury_solve_rate": 0.6667,
+      "jury_solved_count": 2,
+      "jury_attempts": 3,
+      "jury_attempt_rewards": [
+        1.0,
+        0.971429,
+        1.0
+      ],
+      "deepen_attempts": 0,
+      "repair_attempts": 0,
+      "blind_audit_passed": true,
+      "blind_audit_notes": "OK",
+      "harbor_lint_ok": true
+    },
+    {
+      "slug": "click-option-max-count",
+      "title": "Declarative max_count constraint for Option",
+      "archetype": "Option Input Constraint and Precedence Policy",
+      "symbols": [
+        "Option.max_count"
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "fail_to_pass_count": 7,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation_kill_rate": 0.8333,
+      "mutants_killed": 5,
+      "mutants_total": 6,
+      "survivors": [
+        {
+          "id": "M21_FlipBoolConst",
+          "description": "src/click/core.py:3057 flipped boolean constant True -> False"
+        }
+      ],
+      "jury_solve_rate": null,
+      "jury_solved_count": 0,
+      "jury_attempts": 0,
+      "jury_attempt_rewards": [],
+      "deepen_attempts": 0,
+      "repair_attempts": 5,
+      "blind_audit_passed": false,
+      "blind_audit_notes": "The instruction does not explicitly state that `max_count` must be a keyword-only argument in the `click.Option` constructor signature, although it is implied by the 'keyword-only' text, the test `click.Option(['--opt'], max_count=0)` relies on this specific calling convention.; The instruction does not explicitly specify the exact error message format for `ValueError` when `max_count < 1`, only providing a template `\"max_count must be >= 1, got {value}\"`. The test checks for the substring `\"max_count must be >= 1\"`, which is covered, but the exact full message is not strictly mandated in a way that guarantees the substring match if the implementation deviates slightly (e.g., different punctuation). However, the main gap is the explicitness of the keyword-only constraint in the signature definition.",
+      "harbor_lint_ok": true
+    },
+    {
+      "slug": "click-group-fallback-command",
+      "title": "Add fallback subcommand support to click.Group",
+      "archetype": "Command and Group Execution Lifecycle",
+      "symbols": [
+        "Group.fallback_command",
+        "Group.set_fallback"
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "fail_to_pass_count": 7,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation_kill_rate": 0.8333,
+      "mutants_killed": 5,
+      "mutants_total": 6,
+      "survivors": [
+        {
+          "id": "M07_DropRaise",
+          "description": "src/click/core.py:2123 replaced `raise` guard with `pass`"
+        }
+      ],
+      "jury_solve_rate": null,
+      "jury_solved_count": 0,
+      "jury_attempts": 0,
+      "jury_attempt_rewards": [],
+      "deepen_attempts": 0,
+      "repair_attempts": 1,
+      "blind_audit_passed": false,
+      "blind_audit_notes": "The expected exit codes for error types are not documented: BadParameter should result in exit code 2, and UsageError should result in exit code 1.",
+      "harbor_lint_ok": true
+    },
+    {
+      "slug": "click-option-help-groups",
+      "title": "Add option help grouping for clearer help output",
+      "archetype": "Help Formatting and Output Presentation",
+      "symbols": [
+        "Option.help_group"
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/core.py"
+      ],
+      "fail_to_pass_count": 5,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation_kill_rate": 1.0,
+      "mutants_killed": 6,
+      "mutants_total": 6,
+      "survivors": [],
+      "jury_solve_rate": null,
+      "jury_solved_count": 0,
+      "jury_attempts": 0,
+      "jury_attempt_rewards": [],
+      "deepen_attempts": 0,
+      "repair_attempts": 0,
+      "blind_audit_passed": false,
+      "blind_audit_notes": "The specification does not state that a group heading must be omitted when all options in that group are hidden. The tests expect that a heading for a help_group containing only hidden options does not appear in the help output.",
+      "harbor_lint_ok": true
+    },
+    {
+      "slug": "click-result-json-helpers",
+      "title": "Add JSON parsing and assertion helpers to click.testing.Result",
+      "archetype": "CliRunner Invocation and Result Inspection",
+      "symbols": [
+        "Result.json",
+        "Result.assert_json_equal"
+      ],
+      "target_files": [
+        "src/click/testing.py"
+      ],
+      "fail_to_pass_count": 8,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation_kill_rate": 1.0,
+      "mutants_killed": 6,
+      "mutants_total": 6,
+      "survivors": [],
+      "jury_solve_rate": null,
+      "jury_solved_count": 0,
+      "jury_attempts": 0,
+      "jury_attempt_rewards": [],
+      "deepen_attempts": 0,
+      "repair_attempts": 1,
+      "blind_audit_passed": true,
+      "blind_audit_notes": "OK",
+      "harbor_lint_ok": true
+    }
+  ],
+  "orthogonality_matrix": {
+    "click-port-range-type": {
+      "click-port-range-type": 1.0,
+      "click-option-max-count": 0.0,
+      "click-group-fallback-command": 0.0,
+      "click-option-help-groups": 0.0,
+      "click-result-json-helpers": 0.0
+    },
+    "click-option-max-count": {
+      "click-port-range-type": 0.0,
+      "click-option-max-count": 1.0,
+      "click-group-fallback-command": 0.0,
+      "click-option-help-groups": 0.0,
+      "click-result-json-helpers": 0.0
+    },
+    "click-group-fallback-command": {
+      "click-port-range-type": 0.0,
+      "click-option-max-count": 0.0,
+      "click-group-fallback-command": 1.0,
+      "click-option-help-groups": 0.0,
+      "click-result-json-helpers": 0.0
+    },
+    "click-option-help-groups": {
+      "click-port-range-type": 0.0,
+      "click-option-max-count": 0.0,
+      "click-group-fallback-command": 0.0,
+      "click-option-help-groups": 1.0,
+      "click-result-json-helpers": 0.0
+    },
+    "click-result-json-helpers": {
+      "click-port-range-type": 0.0,
+      "click-option-max-count": 0.0,
+      "click-group-fallback-command": 0.0,
+      "click-option-help-groups": 0.0,
+      "click-result-json-helpers": 1.0
+    }
+  },
+  "diversity_pairs": [
+    {
+      "a": "click-option-max-count",
+      "b": "click-option-help-groups",
+      "symbols": 0.1538,
+      "p2p": 0.0,
+      "terms": 0.0,
+      "similarity": 0.0513,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-group-fallback-command",
+      "b": "click-option-help-groups",
+      "symbols": 0.0,
+      "p2p": 0.0,
+      "terms": 0.1321,
+      "similarity": 0.044,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-option-help-groups",
+      "b": "click-result-json-helpers",
+      "symbols": 0.0,
+      "p2p": 0.0,
+      "terms": 0.1218,
+      "similarity": 0.0406,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-port-range-type",
+      "b": "click-group-fallback-command",
+      "symbols": 0.0,
+      "p2p": 0.0,
+      "terms": 0.1085,
+      "similarity": 0.0362,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-port-range-type",
+      "b": "click-option-help-groups",
+      "symbols": 0.0,
+      "p2p": 0.0,
+      "terms": 0.0902,
+      "similarity": 0.0301,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-group-fallback-command",
+      "b": "click-result-json-helpers",
+      "symbols": 0.0,
+      "p2p": 0.0,
+      "terms": 0.087,
+      "similarity": 0.029,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-port-range-type",
+      "b": "click-result-json-helpers",
+      "symbols": 0.0,
+      "p2p": 0.0,
+      "terms": 0.0858,
+      "similarity": 0.0286,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-option-max-count",
+      "b": "click-group-fallback-command",
+      "symbols": 0.0,
+      "p2p": 0.0,
+      "terms": 0.0,
+      "similarity": 0.0,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-option-max-count",
+      "b": "click-result-json-helpers",
+      "symbols": 0.0,
+      "p2p": 0.0,
+      "terms": 0.0,
+      "similarity": 0.0,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-port-range-type",
+      "b": "click-option-max-count",
+      "symbols": 0.0,
+      "p2p": 0.0,
+      "terms": 0.0,
+      "similarity": 0.0,
+      "near_duplicate": false
+    }
+  ],
+  "pipeline": [
+    {
+      "id": "prepare",
+      "name": "Prepare",
+      "role": "code",
+      "blurb": "AST + PageRank seam map; pick five orthogonal slots in Click."
+    },
+    {
+      "id": "generate",
+      "name": "Generate",
+      "role": "model",
+      "blurb": "Contract-first dual path: Path A writes request + tests, Path B writes the patch."
+    },
+    {
+      "id": "validate",
+      "name": "Validate",
+      "role": "harbor",
+      "blurb": "Harbor lint, nop must score 0.0, oracle must score 1.0; repair from real traceback."
+    },
+    {
+      "id": "jury",
+      "name": "Difficulty jury",
+      "role": "model",
+      "blurb": "A weak model attempts each task k=3 times. Easy tasks are deepened and re-checked."
+    },
+    {
+      "id": "mutate",
+      "name": "Planted bugs",
+      "role": "code",
+      "blurb": "Diff-scoped AST mutants (\u226580% kill gate) prove the tests guard the feature."
+    },
+    {
+      "id": "matrix",
+      "name": "Orthogonality",
+      "role": "harbor",
+      "blurb": "Every solution against every task's tests: diagonal ones, off-diagonal zeros."
+    },
+    {
+      "id": "diversity",
+      "name": "Diversity",
+      "role": "code",
+      "blurb": "Pairwise Jaccard overlap of symbols, regression tests, and spec terms."
+    },
+    {
+      "id": "report",
+      "name": "Report",
+      "role": "code",
+      "blurb": "summary.json, pipeline_run.json, diversity.md, report.html."
+    }
+  ]
+}
